@@ -1,317 +1,176 @@
-(() => {
-'use strict';
-const $ = (s, r = document) => r.querySelector(s);
-const view = $('#view'), tocEl = $('#toc'), treeEl = $('#tree');
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const enc = (p) => p.split('/').map((s) => encodeURIComponent(s).replace(/[()']/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase())).join('/');
-const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const noteHref = (n) => '#/n/' + enc(n.p);
-const folderHref = (f) => '#/f/' + enc(f);
-const byTitle = (a, b) => a.t.localeCompare(b.t, undefined, { sensitivity: 'base', numeric: true });
-const plural = (n, w) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+:root{
+  --bg:#faf7f2; --panel:#f3eee5; --card:#fffdf9; --ink:#1f1c18; --muted:#6b645a; --faint:#a39b8e;
+  --line:#e6dfd2; --accent:#9a3412; --accent-soft:#f6e3d8; --accent-ink:#7c2a0d;
+  --code:#f1ece1; --shadow:0 1px 2px rgba(60,40,10,.06),0 8px 24px -12px rgba(60,40,10,.18);
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --top:56px; --side:300px;
+}
+[data-theme=dark]{
+  --bg:#13110f; --panel:#1a1714; --card:#1e1b17; --ink:#ece6da; --muted:#a39b8e; --faint:#6f685d;
+  --line:#2b2621; --accent:#f59e6b; --accent-soft:#33241a; --accent-ink:#ffc6a3;
+  --code:#1b1814; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+kbd{font:500 11px var(--mono);background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--muted)}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
 
-const ICONS = [[/art|music|architect/, '🎨'], [/book|learn/, '📚'], [/econom|financ|geopol/, '💹'], [/histor|civiliz/, '🏛️'],
-  [/law|govern|politic/, '⚖️'], [/lingu|language/, '🗣️'], [/philos|mind/, '🧠'], [/psych|cogni/, '🧩'], [/relig|spirit/, '🕉️'],
-  [/scien|tech/, '🔬'], [/sociol|anthrop/, '👥'], [/literat|mytholog/, '📖'], [/math|logic/, '∑'], [/physic/, '⚛️'], [/chem/, '🧪'],
-  [/space|astro/, '🪐'], [/earth|geolog/, '🌋'], [/anatom|physiol|medic|disease/, '🫀'], [/plant|ecolog/, '🌿'], [/animal|zoolog/, '🦉'],
-  [/invent|comput/, '⚙️'], [/prehist|dinosaur/, '🦕']];
-const HUES = ['#b4491f', '#2f6f8f', '#7a5a9e', '#3f7d4f', '#b0801a', '#a1415d', '#2f7d7a', '#6b6f2a', '#8a5a3c', '#3f5fa8', '#9b4d2d', '#4d7a5a'];
-const iconFor = (name) => { const n = name.toLowerCase(); for (const [re, e] of ICONS) if (re.test(n)) return e; return '📁'; };
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s}
 
-let notes = [], texts = null, root, folderNodes = new Map();
+/* header */
+.top{position:fixed;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;gap:10px;padding:0 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);z-index:50}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px var(--serif);color:var(--ink);letter-spacing:.2px;margin-right:auto}
+.brand:hover{text-decoration:none}
+.logo{width:26px;height:26px;border-radius:7px;background:var(--accent);position:relative;flex:none}
+.logo::after{content:'';position:absolute;inset:6px 6px 5px 6px;border:2px solid #fff;border-radius:3px 6px 3px 3px}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--muted)}
+.icon-btn:hover{background:var(--panel);color:var(--ink)}
+#menuBtn{display:none}
+.search-btn{display:flex;align-items:center;gap:10px;width:min(340px,38vw);height:38px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--faint)}
+.search-btn:hover{border-color:var(--faint)}
+.search-btn span{flex:1;text-align:left;font-size:14px}
+.i-moon{display:none}[data-theme=dark] .i-moon{display:block}[data-theme=dark] .i-sun{display:none}
 
-// ---------- data ----------
-async function load() {
-  const res = await fetch('data/notes.json');
-  notes = await res.json();
-  notes.forEach((n, i) => { n.i = i; n._t = norm(n.t); n._g = n.g.map(norm); });
-  root = { name: '', path: '', folders: new Map(), notes: [], total: 0 };
-  folderNodes.set('', root);
-  for (const n of notes) {
-    let node = root; const parts = n.f ? n.f.split('/') : [];
-    let acc = '';
-    for (const part of parts) {
-      acc = acc ? acc + '/' + part : part;
-      if (!node.folders.has(part)) { const c = { name: part, path: acc, folders: new Map(), notes: [], total: 0, parent: node }; node.folders.set(part, c); folderNodes.set(acc, c); }
-      node = node.folders.get(part);
-    }
-    node.notes.push(n);
-    for (let p = node; p; p = p.parent) p.total++;
-  }
-  for (const f of folderNodes.values()) f.notes.sort(byTitle);
-}
-const subfolders = (node) => [...node.folders.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-const hueOf = (name) => { const top = subfolders(root).findIndex((f) => f.name === name); return HUES[(top < 0 ? 0 : top) % HUES.length]; };
+/* layout */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) 250px;padding-top:var(--top);min-height:100vh}
+.sidebar{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow:auto;padding:14px 10px 40px 14px;border-right:1px solid var(--line);background:var(--panel);overscroll-behavior:contain}
+.filter{width:100%;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink);font:14px var(--sans);margin-bottom:10px;outline:none}
+.filter:focus{border-color:var(--accent)}
+.main{padding:40px clamp(20px,4vw,56px) 96px;min-width:0;outline:none}
+.toc{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow:auto;padding:44px 20px 40px 0;font-size:13px}
+.scrim{display:none}
 
-// ---------- sidebar ----------
-const liByPath = new Map();
-const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+/* tree */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:12px;border-left:1px solid var(--line);padding-left:6px}
+.tree li{margin:1px 0}
+.tree .row{display:flex;align-items:center;gap:6px;width:100%;padding:5px 8px;border:0;border-radius:7px;background:transparent;text-align:left;font-size:14px;line-height:1.35;color:var(--ink)}
+.tree .row:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);text-decoration:none}
+.tree .row.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.tree .row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree .folder>.row{font-weight:600}
+.tree .count{font:500 11px var(--sans);color:var(--faint)}
+.tree .chev{width:14px;height:14px;flex:none;color:var(--faint);transition:transform .15s}
+.tree .folder.open>.row .chev{transform:rotate(90deg)}
+.tree .folder>ul{display:none}.tree .folder.open>ul{display:block}
+.tree .leaf .row{font-weight:400;color:var(--muted)}
+.tree .more{padding:4px 10px;font-size:12px;color:var(--accent);background:none;border:0}
 
-function folderLi(node) {
-  const li = document.createElement('li');
-  li.className = 'folder'; li.dataset.path = node.path;
-  li.innerHTML = `<button class="row" type="button">${chev}<span class="name">${esc(node.name)}</span><span class="count">${node.total}</span></button><ul></ul>`;
-  li.querySelector('.row').addEventListener('click', () => { toggleFolder(node.path); });
-  liByPath.set(node.path, li);
-  return li;
-}
-function fillFolder(node) {
-  const li = liByPath.get(node.path);
-  if (li.dataset.filled) return;
-  li.dataset.filled = '1';
-  const ul = li.querySelector('ul');
-  for (const f of subfolders(node)) ul.appendChild(folderLi(f));
-  for (const n of node.notes) {
-    const l = document.createElement('li'); l.className = 'leaf';
-    l.innerHTML = `<a class="row" href="${noteHref(n)}" data-id="${n.i}"><span class="name">${esc(n.t)}</span></a>`;
-    ul.appendChild(l);
-  }
-}
-function toggleFolder(path, force) {
-  const li = liByPath.get(path); if (!li) return;
-  fillFolder(folderNodes.get(path));
-  li.classList.toggle('open', force ?? !li.classList.contains('open'));
-}
-function openFolder(path) {
-  if (!path) return;
-  const parent = path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
-  openFolder(parent);
-  if (!liByPath.has(path)) return;
-  fillFolder(folderNodes.get(path)); liByPath.get(path).classList.add('open');
-}
-function buildTree() {
-  treeEl.innerHTML = '<ul class="tree" id="treeRoot"></ul>';
-  const ul = $('#treeRoot');
-  for (const f of subfolders(root)) ul.appendChild(folderLi(f));
-  for (const n of root.notes) {
-    const l = document.createElement('li'); l.className = 'leaf';
-    l.innerHTML = `<a class="row" href="${noteHref(n)}" data-id="${n.i}"><span class="name">${esc(n.t)}</span></a>`;
-    ul.appendChild(l);
-  }
-}
-function markActive(id) {
-  document.querySelectorAll('.tree .row.active').forEach((e) => e.classList.remove('active'));
-  if (id == null) return;
-  const n = notes[id]; openFolder(n.f);
-  const a = treeEl.querySelector(`.row[data-id="${id}"]`);
-  if (a) { a.classList.add('active'); const box = $('#sidebar'); const r = a.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 40 || r.bottom > b.bottom - 20) box.scrollTop += r.top - b.top - b.height / 3; }
-}
-$('#filter').addEventListener('input', (e) => {
-  const q = norm(e.target.value);
-  if (!q) { buildTreeKeep(); return; }
-  const toks = q.split(' ');
-  const hits = notes.filter((n) => toks.every((t) => n._t.includes(t))).slice(0, 80);
-  treeEl.innerHTML = '<ul class="tree">' + (hits.map((n) => `<li class="leaf"><a class="row" href="${noteHref(n)}"><span class="name">${esc(n.t)}</span></a></li>`).join('') || '<li class="leaf"><span class="row">No matches</span></li>') + '</ul>';
-});
-function buildTreeKeep() { liByPath.clear(); buildTree(); const cur = currentId(); markActive(cur); }
+/* home */
+.hero{padding:12px 0 36px}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font:500 clamp(38px,6vw,64px)/1.05 var(--serif);letter-spacing:-.02em;margin:10px 0 14px}
+.hero p{max-width:620px;font:400 20px/1.5 var(--serif);color:var(--muted);margin:0 0 24px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:26px}
+.stats b{display:block;font:500 30px var(--serif);color:var(--ink)}.stats span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:14px;color:var(--ink)}
+.btn:hover{border-color:var(--faint);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme=dark] .btn.primary{color:#1a0e06}
+h2.section{font:500 26px var(--serif);margin:44px 0 16px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,border-color .15s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-2px);border-color:var(--hue,var(--accent));text-decoration:none}
+.card::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--hue,var(--accent))}
+.card .ico{font-size:26px;line-height:1}
+.card h3{margin:6px 0 0;font:500 20px/1.2 var(--serif)}
+.card small{color:var(--muted);font-size:13px}
+.card ul{margin:6px 0 0;padding:0;list-style:none;color:var(--faint);font-size:12.5px;line-height:1.5}
+.card ul li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list{display:grid;gap:2px}
+.item{display:block;padding:12px 14px;border-radius:10px;color:var(--ink)}
+.item:hover{background:var(--panel);text-decoration:none}
+.item b{font:500 17px var(--serif);display:block}
+.item span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.item em{font-style:normal;color:var(--faint);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--muted)}
+.chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
-// ---------- helpers ----------
-let curId = null; const currentId = () => curId;
-const crumbs = (folder, last) => {
-  const parts = folder ? folder.split('/') : []; let acc = '';
-  const links = parts.map((p) => { acc = acc ? acc + '/' + p : p; return `<a href="${folderHref(acc)}">${esc(p)}</a>`; });
-  return `<nav class="crumbs"><a href="#/">Home</a>${links.map((l) => `<i>/</i>${l}`).join('')}${last ? `<i>/</i><span>${esc(last)}</span>` : ''}</nav>`;
-};
-const itemHtml = (n, showFolder) => `<a class="item" href="${noteHref(n)}"><b>${esc(n.t)}</b>${n.s ? `<span>${esc(n.s)}</span>` : ''}${showFolder ? `<em>${esc(n.f.split('/').join(' / '))}</em>` : ''}</a>`;
-const chipsHtml = (tags) => tags.map((t) => `<a class="chip" href="#/tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('');
-const setTitle = (t) => { document.title = t ? `${t} · Knowledge Base` : 'Knowledge Base'; };
-function done(id) { curId = id; markActive(id); window.scrollTo(0, 0); tocEl.innerHTML = ''; }
-function more(list, render, mount, step = 60) {
-  let shown = 0;
-  const btn = document.createElement('button'); btn.className = 'btn'; btn.style.marginTop = '12px';
-  const next = () => { mount.insertAdjacentHTML('beforeend', list.slice(shown, shown + step).map(render).join('')); shown = Math.min(list.length, shown + step); btn.hidden = shown >= list.length; btn.textContent = `Show more (${list.length - shown} left)`; };
-  btn.onclick = next; mount.after(btn); next();
-}
+/* crumbs */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--faint);margin-bottom:18px}
+.crumbs a{color:var(--muted)}.crumbs i{font-style:normal;opacity:.6}
 
-// ---------- views ----------
-function home() {
-  setTitle(''); done(null);
-  const tops = subfolders(root);
-  const tagCount = new Map();
-  notes.forEach((n) => n.g.forEach((t) => tagCount.set(t, (tagCount.get(t) || 0) + 1)));
-  const topTags = [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 36);
-  const recent = notes.filter((n) => n.c).sort((a, b) => b.c.localeCompare(a.c) || byTitle(a, b)).slice(0, 8);
-  const words = notes.reduce((s, n) => s + n.w, 0);
-  view.innerHTML = `
-  <section class="hero">
-    <div class="eyebrow">Personal knowledge base</div>
-    <h1>Everything I’m<br>learning, connected.</h1>
-    <p>A growing library of notes across philosophy, science, history, religion, art, law, languages and more — linked together and searchable.</p>
-    <div class="stats">
-      <div><b>${notes.length.toLocaleString()}</b><span>Notes</span></div>
-      <div><b>${tops.length}</b><span>Domains</span></div>
-      <div><b>${Math.round(words / 1000).toLocaleString()}k</b><span>Words</span></div>
-    </div>
-    <div class="chips"><button class="btn primary" id="homeSearch">Search the library</button><button class="btn" id="homeRandom">Surprise me</button></div>
-  </section>
-  <h2 class="section">Browse by domain</h2>
-  <div class="grid">${tops.map((f) => {
-    const sample = [...f.notes, ...[...f.folders.values()].flatMap((x) => x.notes)].slice(0, 3);
-    return `<a class="card" style="--hue:${hueOf(f.name)}" href="${folderHref(f.path)}"><span class="ico">${iconFor(f.name)}</span><h3>${esc(f.name)}</h3><small>${plural(f.total, 'note')}</small><ul>${sample.map((n) => `<li>${esc(n.t)}</li>`).join('')}</ul></a>`;
-  }).join('')}</div>
-  ${recent.length ? `<h2 class="section">Recently added</h2><div class="list">${recent.map((n) => itemHtml(n, true)).join('')}</div>` : ''}
-  <h2 class="section">Popular topics</h2>
-  <div class="chips">${topTags.map(([t, c]) => `<a class="chip" href="#/tag/${encodeURIComponent(t)}">#${esc(t)} <small style="margin-left:6px;color:var(--faint)">${c}</small></a>`).join('')}</div>`;
-  $('#homeSearch').onclick = openPalette; $('#homeRandom').onclick = randomNote;
-}
+/* article */
+.article{max-width:740px;margin:0 auto}
+.article>header h1{font:500 clamp(32px,4.4vw,46px)/1.12 var(--serif);letter-spacing:-.018em;margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:13.5px;margin-bottom:34px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.prose{font:400 19px/1.72 var(--serif);overflow-wrap:break-word}
+.prose>*:first-child{margin-top:0}
+.prose h1,.prose h2,.prose h3,.prose h4{font-family:var(--serif);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:2.1em 0 .6em;position:relative}
+.prose h1{font-size:1.9em}.prose h2{font-size:1.5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}.prose h3{font-size:1.22em}.prose h4{font-size:1.05em;color:var(--muted)}
+.prose h2 .anchor,.prose h3 .anchor{position:absolute;left:-1em;color:var(--faint);opacity:0;font-weight:400}
+.prose h2:hover .anchor,.prose h3:hover .anchor{opacity:1;text-decoration:none}
+.prose p{margin:0 0 1.1em}
+.prose ul,.prose ol{padding-left:1.4em;margin:0 0 1.2em}.prose li{margin:.3em 0}.prose li::marker{color:var(--accent)}
+.prose a{border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}.prose a:hover{text-decoration:none;border-bottom-color:var(--accent)}
+.prose strong{font-weight:600}
+.prose blockquote{margin:1.4em 0;padding:.9em 1.2em;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;color:var(--ink)}
+.prose blockquote p:last-child{margin-bottom:0}
+.prose hr{border:0;height:1px;background:var(--line);margin:2.2em 0}
+.prose code{font:400 .84em var(--mono);background:var(--code);padding:.15em .4em;border-radius:6px}
+.prose pre{margin:1.4em 0;padding:16px 18px;background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:auto;font:400 13.5px/1.35 var(--mono);tab-size:4}
+.prose pre code{background:none;padding:0;font:inherit;white-space:pre}
+.prose img{max-width:100%;border-radius:10px}
+.prose .tablewrap{overflow:auto;margin:1.4em 0;border:1px solid var(--line);border-radius:12px}
+.prose table{border-collapse:collapse;width:100%;font:400 15px/1.5 var(--sans)}
+.prose th,.prose td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prose th{background:var(--panel);font-weight:600;white-space:nowrap}.prose tr:last-child td{border-bottom:0}
+.prose .wl-missing{color:var(--muted);border-bottom:1px dotted var(--faint);cursor:help}
+.prose .katex-display{overflow:auto hidden;padding:4px 0}
 
-function folder(path) {
-  const node = folderNodes.get(path);
-  if (!node) return notFound();
-  setTitle(node.name); done(null); openFolder(path);
-  const subs = subfolders(node);
-  view.innerHTML = `<div class="article" style="max-width:900px">${crumbs(node.parent ? node.parent.path : '', node.name)}
-    <header><div class="eyebrow">${iconFor(node.name)} Folder</div><h1 style="font:500 clamp(30px,4.4vw,44px)/1.1 var(--serif);margin:8px 0 6px">${esc(node.name)}</h1><p style="color:var(--muted);margin:0 0 28px">${plural(node.total, 'note')}${subs.length ? ` in ${plural(subs.length, 'section')}` : ''}</p></header>
-    ${subs.length ? `<div class="grid" style="margin-bottom:34px">${subs.map((f) => `<a class="card" style="--hue:${hueOf((path || f.name).split('/')[0])}" href="${folderHref(f.path)}"><span class="ico">${iconFor(f.name)}</span><h3>${esc(f.name)}</h3><small>${plural(f.total, 'note')}</small></a>`).join('')}</div>` : ''}
-    ${node.notes.length ? `<div class="list" id="flist"></div>` : ''}</div>`;
-  if (node.notes.length) more(node.notes, (n) => itemHtml(n, false), $('#flist'), 80);
-}
+.below{max-width:740px;margin:56px auto 0;padding-top:28px;border-top:1px solid var(--line)}
+.below h3{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.below section+section{margin-top:30px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager small{color:var(--faint);font-size:12px}.pager b{font:500 16px/1.3 var(--serif)}
+.pager a:last-child{text-align:right}.pager .none{visibility:hidden}
 
-function tag(t) {
-  const k = norm(t); const list = notes.filter((n) => n._g.includes(k)).sort(byTitle);
-  setTitle('#' + t); done(null);
-  view.innerHTML = `<div class="article" style="max-width:900px"><nav class="crumbs"><a href="#/">Home</a><i>/</i><span>Topics</span></nav><div class="eyebrow">Topic</div><h1 style="font:500 clamp(30px,4.4vw,44px)/1.1 var(--serif);margin:8px 0 6px">#${esc(t)}</h1><p style="color:var(--muted);margin:0 0 24px">${plural(list.length, 'note')}</p><div class="list" id="tlist"></div></div>`;
-  if (list.length) more(list, (n) => itemHtml(n, true), $('#tlist'), 80); else $('#tlist').innerHTML = '<p class="notfound">No notes with this topic.</p>';
-}
+/* toc */
+.toc h4{margin:0 0 10px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.toc a{display:block;padding:4px 0 4px 12px;border-left:2px solid var(--line);color:var(--muted);line-height:1.4}
+.toc a:hover{color:var(--ink);text-decoration:none}
+.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.toc a.l3{padding-left:24px;font-size:12.5px}
 
-function notFound() { setTitle('Not found'); done(null); view.innerHTML = '<div class="article"><h1>Not found</h1><p class="notfound">That page doesn’t exist. <a href="#/">Go home</a>.</p></div>'; }
+/* palette */
+.palette{position:fixed;inset:0;z-index:100;display:grid;place-items:start center;padding:12vh 16px 16px;background:rgba(20,15,8,.45);backdrop-filter:blur(3px)}
+.palette[hidden]{display:none}
+.palette-box{width:min(680px,100%);max-height:72vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);overflow:hidden}
+.palette-input{display:flex;align-items:center;gap:10px;padding:0 16px;height:56px;border-bottom:1px solid var(--line);color:var(--muted)}
+.palette-input input{flex:1;border:0;outline:0;background:transparent;font:17px var(--sans);color:var(--ink)}
+.results{list-style:none;margin:0;padding:6px;overflow:auto;flex:1}
+.results li a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink)}
+.results li a:hover{text-decoration:none}
+.results li.sel a{background:var(--accent-soft)}
+.results b{display:block;font:500 16px var(--serif)}
+.results small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}
+.results .path{color:var(--faint);font-size:11.5px}
+.results mark{background:transparent;color:var(--accent);font-weight:600}
+.results .empty{padding:28px;text-align:center;color:var(--muted)}
+.palette-foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.palette-foot kbd{margin-right:4px}
+.loading,.notfound{color:var(--muted);padding:40px 0}
 
-// math: pull $…$ / $$…$$ out before markdown so it isn't mangled
-function mathPrep(md) {
-  return md.split(/(^```[\s\S]*?^```[^\n]*$|`[^`\n]*`)/m).map((p, i) => i % 2 ? p : p.replace(/\$\$([\s\S]+?)\$\$|\$((?:\\.|[^$\\\n])+)\$/g, (m, d, s) => {
-    const t = d != null ? d : s;
-    return /\\[a-zA-Z]|[\^_]/.test(t) ? `<span class="m" data-d="${d != null ? 1 : 0}" data-tex="${encodeURIComponent(t)}"></span>` : m;
-  })).join('');
-}
-function renderMath(el) {
-  const spans = el.querySelectorAll('span.m'); if (!spans.length) return;
-  if (!window.katex) { window.addEventListener('load', () => renderMath(el), { once: true }); return; }
-  spans.forEach((s) => { try { katex.render(decodeURIComponent(s.dataset.tex), s, { displayMode: s.dataset.d === '1', throwOnError: false }); } catch (e) { s.textContent = decodeURIComponent(s.dataset.tex); } });
-}
+.foot{max-width:740px;margin:72px auto 0;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+.foot a{font-weight:600}
 
-let noteToken = 0;
-async function note(path) {
-  const n = notes.find((x) => x.p === path);
-  if (!n) return notFound();
-  const token = ++noteToken;
-  setTitle(n.t); done(n.i);
-  view.innerHTML = '<p class="loading">Loading…</p>';
-  let md;
-  try { const r = await fetch('notes/' + enc(n.p) + '.md'); if (!r.ok) throw 0; md = await r.text(); } catch (e) { if (token === noteToken) view.innerHTML = '<p class="notfound">Couldn’t load this note.</p>'; return; }
-  if (token !== noteToken) return;
-  const html = DOMPurify.sanitize(marked.parse(mathPrep(md), { gfm: true }), { ADD_ATTR: ['target'] });
-  const mins = Math.max(1, Math.round(n.w / 220));
-  const sibs = (folderNodes.get(n.f) || root).notes; const at = sibs.indexOf(n);
-  const prev = sibs[at - 1], next = sibs[at + 1];
-  const rel = n.r.map((i) => notes[i]);
-  const back = n.b.filter((i) => !n.r.includes(i)).map((i) => notes[i]).slice(0, 12);
-  view.innerHTML = `<article class="article">${crumbs(n.f)}
-    <header><h1>${esc(n.t)}</h1><div class="meta"><span>${mins} min read</span><span>·</span><span>${plural(n.w, 'word')}</span>${n.c ? `<span>·</span><span>Added ${esc(n.c)}</span>` : ''}</div></header>
-    <div class="prose" id="prose">${html}</div></article>
-    <div class="below">
-      ${n.g.length ? `<section><h3>Topics</h3><div class="chips">${chipsHtml(n.g)}</div></section>` : ''}
-      ${rel.length ? `<section><h3>Related notes</h3><div class="list">${rel.map((x) => itemHtml(x, false)).join('')}</div></section>` : ''}
-      ${back.length ? `<section><h3>Linked from</h3><div class="list">${back.map((x) => itemHtml(x, false)).join('')}</div></section>` : ''}
-      <section><div class="pager">${prev ? `<a href="${noteHref(prev)}"><small>← Previous</small><b>${esc(prev.t)}</b></a>` : '<a class="none"></a>'}${next ? `<a href="${noteHref(next)}"><small>Next →</small><b>${esc(next.t)}</b></a>` : '<a class="none"></a>'}</div></section>
-    </div>`;
-  const prose = $('#prose');
-  prose.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
-  prose.querySelectorAll('table').forEach((t) => { const w = document.createElement('div'); w.className = 'tablewrap'; t.replaceWith(w); w.appendChild(t); });
-  const used = new Map(); const heads = [...prose.querySelectorAll('h2,h3')];
-  heads.forEach((h) => { let id = norm(h.textContent).replace(/ /g, '-') || 'section'; const c = used.get(id) || 0; used.set(id, c + 1); if (c) id += '-' + c; h.id = id; h.insertAdjacentHTML('afterbegin', `<a class="anchor" href="#" data-h="${id}" aria-hidden="true">#</a>`); });
-  prose.querySelectorAll('.anchor').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.h).scrollIntoView({ behavior: 'smooth' }); }));
-  renderMath(prose);
-  if (heads.length > 2) {
-    tocEl.innerHTML = '<h4>On this page</h4>' + heads.map((h) => `<a href="#" class="${h.tagName === 'H3' ? 'l3' : ''}" data-h="${h.id}">${esc(h.textContent.replace(/^#/, ''))}</a>`).join('');
-    tocEl.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.h).scrollIntoView({ behavior: 'smooth' }); }));
-  }
-  spy();
+/* responsive */
+@media(max-width:1200px){.shell{grid-template-columns:var(--side) minmax(0,1fr)}.toc{display:none}}
+@media(max-width:860px){
+  #menuBtn{display:grid}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:fixed;top:var(--top);left:0;bottom:0;width:min(320px,86vw);height:auto;z-index:45;transform:translateX(-102%);transition:transform .22s;box-shadow:var(--shadow)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(0,0,0,.4);z-index:40}
+  .search-btn{width:auto;flex:none}.search-btn span,.search-btn kbd{display:none}.search-btn{width:38px;padding:0;justify-content:center}
+  .prose{font-size:18px}.pager{grid-template-columns:1fr}
 }
-
-// ---------- scroll: progress + toc spy ----------
-let ticking = false;
-function spy() {
-  const h = document.documentElement; const max = h.scrollHeight - h.clientHeight;
-  $('#progress').style.width = (max > 0 ? Math.min(100, (h.scrollTop / max) * 100) : 0) + '%';
-  const links = [...tocEl.querySelectorAll('a')]; if (!links.length) return;
-  let on = null;
-  for (const a of links) { const el = document.getElementById(a.dataset.h); if (el && el.getBoundingClientRect().top < 120) on = a; }
-  links.forEach((a) => a.classList.toggle('on', a === on));
-}
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { spy(); ticking = false; }); } }, { passive: true });
-
-// ---------- router ----------
-function route() {
-  document.body.classList.remove('nav-open');
-  const h = location.hash.slice(1) || '/';
-  const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
-  if (h.startsWith('/n/')) note(dec(h.slice(3)));
-  else if (h.startsWith('/f/')) folder(dec(h.slice(3)));
-  else if (h.startsWith('/tag/')) tag(dec(h.slice(5)));
-  else home();
-}
-function randomNote() { const n = notes[Math.floor(Math.random() * notes.length)]; location.hash = noteHref(n); }
-
-// ---------- search palette ----------
-const pal = $('#palette'), qIn = $('#q'), resEl = $('#results');
-let sel = 0, shownHits = [];
-async function openPalette() {
-  pal.hidden = false; qIn.value = ''; qIn.focus(); renderResults('');
-  if (!texts) { try { texts = await (await fetch('data/search.json')).json(); renderResults(qIn.value); } catch (e) { texts = []; } }
-}
-const closePalette = () => { pal.hidden = true; };
-function snippetAt(i, toks) {
-  const t = texts && texts[i]; if (!t) return notes[i].s;
-  const pos = toks.map((k) => t.indexOf(k)).filter((x) => x >= 0).sort((a, b) => a - b)[0];
-  if (pos == null) return notes[i].s;
-  const s = Math.max(0, pos - 50); return (s ? '…' : '') + t.slice(s, s + 160) + '…';
-}
-function mark(text, toks) {
-  let out = esc(text);
-  for (const k of toks) if (k.length > 1) out = out.replace(new RegExp('(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
-  return out;
-}
-function renderResults(raw) {
-  const q = norm(raw);
-  if (!q) { shownHits = []; resEl.innerHTML = `<li class="empty">Search ${notes.length.toLocaleString()} notes by title, topic or text</li>`; return; }
-  const toks = q.split(' ');
-  const scored = [];
-  for (const n of notes) {
-    let s = 0;
-    if (n._t === q) s += 100; else if (n._t.startsWith(q)) s += 60; else if (n._t.includes(q)) s += 40;
-    for (const k of toks) { if (n._t.includes(k)) s += 12; if (n._g.some((g) => g.includes(k))) s += 5; if (texts && texts[n.i]) { const tx = texts[n.i]; let c = 0, p = -1; while (c < 5 && (p = tx.indexOf(k, p + 1)) >= 0) c++; s += c * 1.2; } }
-    if (toks.every((k) => n._t.includes(k))) s += 20;
-    if (s >= 5) scored.push([s, n]);
-  }
-  scored.sort((a, b) => b[0] - a[0] || byTitle(a[1], b[1]));
-  shownHits = scored.slice(0, 30).map((x) => x[1]); sel = 0;
-  resEl.innerHTML = shownHits.length ? shownHits.map((n, k) => `<li class="${k === 0 ? 'sel' : ''}"><a href="${noteHref(n)}"><b>${mark(n.t, toks)}</b><small>${mark(snippetAt(n.i, toks), toks)}</small><small class="path">${esc(n.f.split('/').join(' / '))}</small></a></li>`).join('') : `<li class="empty">No results for “${esc(raw)}”</li>`;
-}
-function moveSel(d) { const items = [...resEl.querySelectorAll('li:not(.empty)')]; if (!items.length) return; items[sel]?.classList.remove('sel'); sel = (sel + d + items.length) % items.length; items[sel].classList.add('sel'); items[sel].scrollIntoView({ block: 'nearest' }); }
-qIn.addEventListener('input', () => renderResults(qIn.value));
-qIn.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); } else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
-  else if (e.key === 'Enter') { const n = shownHits[sel]; if (n) { location.hash = noteHref(n); closePalette(); } }
-});
-resEl.addEventListener('click', (e) => { if (e.target.closest('a')) closePalette(); });
-pal.addEventListener('mousedown', (e) => { if (e.target === pal) closePalette(); });
-addEventListener('keydown', (e) => {
-  const typing = /input|textarea/i.test(document.activeElement.tagName);
-  if (e.key === 'Escape') closePalette();
-  else if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openPalette(); }
-});
-
-// ---------- chrome ----------
-$('#searchBtn').onclick = openPalette;
-$('#randomBtn').onclick = randomNote;
-$('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
-$('#scrim').onclick = () => document.body.classList.remove('nav-open');
-$('#themeBtn').onclick = () => {
-  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t; try { localStorage.setItem('kb-theme', t); } catch (e) {}
-  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#13110f' : '#faf7f2';
-};
-addEventListener('hashchange', route);
-
-load().then(() => { buildTree(); route(); }).catch(() => { view.innerHTML = '<p class="notfound">Couldn’t load the library. Try refreshing.</p>'; });
-})();
+@media print{.top,.sidebar,.toc,#progress,.below .pager{display:none}.shell{display:block;padding:0}}
