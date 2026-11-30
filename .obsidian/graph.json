@@ -167,6 +167,13 @@
         "a": 1,
         "rgb": 3066993
       }
+    },
+    {
+      "query": "path:\"Books & Learning\"",
+      "color": {
+        "a": 1,
+        "rgb": 16750848
+      }
     }
   ],
   "collapse-display": true,

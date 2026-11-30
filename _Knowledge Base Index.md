@@ -2,7 +2,7 @@
 
 > Complete catalog of notes organized by domain and topic.
 
-**Total Notes**: 2242
+**Total Notes**: 2252
 
 ## Art, Music & Architecture (100 notes)
 
@@ -107,9 +107,19 @@
 - [[Video Art and Moving Image Installations]]
 - [[West African Drumming and Polyrhythm]]
 
-## Books & Learning (1 notes)
+## Books & Learning (11 notes)
 
+- [[Atomic Habits - James Clear]]
 - [[Can't Hurt Me - David Goggins]]
+- [[Deep Work - Cal Newport]]
+- [[How to Read a Book - Mortimer Adler]]
+- [[Make It Stick - The Science of Successful Learning - Peter Brown]]
+- [[Man's Search for Meaning - Viktor Frankl]]
+- [[Mindset - The New Psychology of Success - Carol Dweck]]
+- [[Sapiens - A Brief History of Humankind - Yuval Noah Harari]]
+- [[The 7 Habits of Highly Effective People - Stephen Covey]]
+- [[The Structure of Scientific Revolutions - Thomas Kuhn]]
+- [[Thinking, Fast and Slow - Daniel Kahneman]]
 
 ## Ecology, Climate & Environmental Science (123 notes)
 
