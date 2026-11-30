@@ -160,6 +160,13 @@
         "a": 1,
         "rgb": 5592575
       }
+    },
+    {
+      "query": "path:\"Ecology, Climate & Environmental Science\"",
+      "color": {
+        "a": 1,
+        "rgb": 3066993
+      }
     }
   ],
   "collapse-display": true,
