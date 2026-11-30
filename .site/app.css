@@ -159,6 +159,9 @@ h2.section{font:500 26px var(--serif);margin:44px 0 16px;letter-spacing:-.01em}
 .palette-foot kbd{margin-right:4px}
 .loading,.notfound{color:var(--muted);padding:40px 0}
 
+.foot{max-width:740px;margin:72px auto 0;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+.foot a{font-weight:600}
+
 /* responsive */
 @media(max-width:1200px){.shell{grid-template-columns:var(--side) minmax(0,1fr)}.toc{display:none}}
 @media(max-width:860px){
