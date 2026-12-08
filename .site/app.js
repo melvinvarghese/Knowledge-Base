@@ -243,7 +243,7 @@ addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimat
 // ---------- router ----------
 function route() {
   document.body.classList.remove('nav-open');
-  const h = location.hash.slice(1) || '/';
+  const h = location.hash.slice(1) || window.__KB_INITIAL_ROUTE__ || '/';
   const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
   if (h.startsWith('/n/')) note(dec(h.slice(3)));
   else if (h.startsWith('/f/')) folder(dec(h.slice(3)));

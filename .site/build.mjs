@@ -1,12 +1,15 @@
 // Scans the vault for .md files and produces the static site in _site/.
-// Usage: node .site/build.mjs [vaultRoot] [outDir]
+// Usage: node .site/build.mjs [vaultRoot] [outDir] [siteUrl]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { marked } from 'marked';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(process.argv[2] || process.cwd());
 const out = path.resolve(process.argv[3] || path.join(root, '_site'));
+const rawSiteUrl = process.argv[4] || process.env.SITE_URL || 'https://melvinvarghese.github.io/Knowledge-Base';
+const siteUrl = rawSiteUrl.replace(/\/+$/, '') + '/';
 
 const SKIP_DIRS = new Set(['node_modules', '_site', 'assets']);
 const isSkippedFile = (rel) => {
@@ -110,7 +113,13 @@ notes.forEach((n, i) => {
 });
 notes.forEach((n, i) => { for (const j of [...n.out, ...n.related]) notes[j].back.add(i); });
 
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const escXml = (s) => String(s).replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&apos;', '"': '&quot;' }[c]));
+const indexTpl = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
+
 const searchText = [];
+const sitemapEntries = [`  <url>\n    <loc>${escXml(siteUrl)}</loc>\n  </url>`];
+
 const meta = notes.map((n, i) => {
   let body = n.body.replace(/^\s*#\s+.+\n/, '');           // title is shown separately
   const noFence = body.replace(/^```[\s\S]*?^```[^\n]*$/gm, ' ');
@@ -122,14 +131,48 @@ const meta = notes.map((n, i) => {
   const words = plain ? plain.split(' ').length : 0;
   searchText.push(plain.toLowerCase().slice(0, 3000));
 
-  body = outsideFences(body, (t) => t.replace(WIKI, (_, name, alias) => {
+  const spaBody = outsideFences(body, (t) => t.replace(WIKI, (_, name, alias) => {
     const j = resolve(name); const label = (alias || name).trim();
     if (j == null && /^_?knowledge base index$/i.test(name.trim())) return `[${label}](#/)`;
     return j == null ? `<span class="wl-missing">${label}</span>` : `[${label}](#/n/${enc(notes[j].id)})`;
   }));
   const dest = path.join(out, 'notes', n.id + '.md');
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, body.replace(/^\s+/, ''));
+  fs.writeFileSync(dest, spaBody.replace(/^\s+/, ''));
+
+  // Pre-rendered crawlable HTML page for search engines & direct links
+  const seoBody = outsideFences(body, (t) => t.replace(WIKI, (_, name, alias) => {
+    const j = resolve(name); const label = (alias || name).trim();
+    if (j == null && /^_?knowledge base index$/i.test(name.trim())) return `[${label}](index.html)`;
+    return j == null ? `<span class="wl-missing">${escHtml(label)}</span>` : `[${label}](n/${enc(notes[j].id)}.html)`;
+  }));
+  const relRoot = '../'.repeat(n.id.split('/').length);
+  const noteRelUrl = 'n/' + enc(n.id) + '.html';
+  const canonicalUrl = siteUrl + noteRelUrl;
+  const renderedHtml = marked.parse(seoBody.replace(/^\s+/, ''), { gfm: true });
+  const desc = snippet || `${n.title} — Knowledge Base note.`;
+
+  let pageHtml = indexTpl
+    .replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">\n<base href="${relRoot}">\n<link rel="canonical" href="${escHtml(canonicalUrl)}">`)
+    .replace('<title>Knowledge Base</title>', `<title>${escHtml(n.title)} · Knowledge Base</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escHtml(desc)}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escHtml(n.title)} · Knowledge Base">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escHtml(desc)}">\n<meta property="og:type" content="article">\n<meta property="og:url" content="${escHtml(canonicalUrl)}">`)
+    .replace('<div id="view"><p class="loading">Loading…</p></div>', `<div id="view"><article class="article"><header><h1>${escHtml(n.title)}</h1></header><div class="prose">${renderedHtml}</div></article></div><script>window.__KB_INITIAL_ROUTE__=${JSON.stringify('/n/' + n.id)};</script>`);
+
+  const htmlDest = path.join(out, 'n', n.id + '.html');
+  fs.mkdirSync(path.dirname(htmlDest), { recursive: true });
+  fs.writeFileSync(htmlDest, pageHtml);
+
+  const lastmod = (typeof n.fm.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(n.fm.updated))
+    ? n.fm.updated
+    : (/^\d{4}-\d{2}-\d{2}$/.test(n.created) ? n.created : '');
+  sitemapEntries.push(
+    lastmod
+      ? `  <url>\n    <loc>${escXml(canonicalUrl)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
+      : `  <url>\n    <loc>${escXml(canonicalUrl)}</loc>\n  </url>`
+  );
+
   return {
     p: n.id, t: n.title, f: n.folder, g: n.tags, s: snippet, w: words, c: n.created,
     r: n.related, b: [...n.back],
@@ -140,7 +183,19 @@ const meta = notes.map((n, i) => {
 fs.mkdirSync(path.join(out, 'data'), { recursive: true });
 fs.writeFileSync(path.join(out, 'data', 'notes.json'), JSON.stringify(meta));
 fs.writeFileSync(path.join(out, 'data', 'search.json'), JSON.stringify(searchText));
-for (const f of ['index.html', 'app.css', 'app.js']) fs.copyFileSync(path.join(here, f), path.join(out, f));
+fs.writeFileSync(
+  path.join(out, 'index.html'),
+  indexTpl.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="canonical" href="${escHtml(siteUrl)}">`)
+);
+for (const f of ['app.css', 'app.js']) fs.copyFileSync(path.join(here, f), path.join(out, f));
+fs.writeFileSync(
+  path.join(out, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`
+);
+fs.writeFileSync(
+  path.join(out, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`
+);
 const nm = path.join(here, 'node_modules');
 const vend = path.join(out, 'vendor');
 fs.mkdirSync(path.join(vend, 'katex'), { recursive: true });

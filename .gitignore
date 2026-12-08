@@ -2,4 +2,6 @@ desktop.ini
 Desktop.ini
 .DS_Store
 Thumbs.db
+_site/
+.site/node_modules/
 
