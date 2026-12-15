@@ -2,9 +2,9 @@
 
 > Complete catalog of notes organized by domain and topic.
 
-**Total Notes**: 2990
+**Total Notes**: 3105
 
-## Art, Music & Architecture (130 notes)
+## Art, Music & Architecture (135 notes)
 
 - [[Abstract Expressionism and Action Painting]]
 - [[Acoustics and Concert Hall Design]]
@@ -41,9 +41,11 @@
 - [[Digital Art and Generative Media]]
 - [[Dutch Golden Age Painting]]
 - [[Electronic Music and Synthesis]]
+- [[Ethiopian Rock-Hewn Architecture - Lalibela and Monolithic Churches]]
 - [[Fauvism and Expressionism]]
 - [[Film Music and Scoring]]
 - [[Flamenco Music and Andalusian Culture]]
+- [[Foley Art and Cinematic Sound Design]]
 - [[Fresco and Tempera Painting Techniques]]
 - [[Futurism in Art and Architecture]]
 - [[Gospel Music and Sacred Traditions]]
@@ -63,6 +65,7 @@
 - [[Islamic Geometric Design and Tessellation]]
 - [[Japanese Ukiyo-e and Woodblock Prints]]
 - [[Kinetic Art and Op Art - Movement and Visual Illusion]]
+- [[Korean Traditional Architecture - Hanok, Ondol, and Dancheong]]
 - [[Krautrock and Motorik Rhythm - Kosmische Musik and Studio Experimentation]]
 - [[Land Art and Environmental Sculpture]]
 - [[Landscape Architecture and Garden Design]]
@@ -72,6 +75,7 @@
 - [[Mesoamerican Pyramids and Monumental Stonework]]
 - [[Metabolist Architecture and Modular Megastructures]]
 - [[Microtonality and Non-Western Tuning Systems]]
+- [[Mid-Century Modern Design - Eames, Saarinen, and Functionalist Furniture]]
 - [[Minimalism in Art]]
 - [[Minimalism in Music]]
 - [[Modern Art Movements - Cubism, Surrealism, and Abstract Expressionism]]
@@ -99,6 +103,7 @@
 - [[Pre-Columbian Art of Mesoamerica and the Andes]]
 - [[Pre-Raphaelite Brotherhood]]
 - [[Printmaking Traditions and Techniques]]
+- [[Qawwali - Sufi Devotional Music and Ecstatic Vocalism]]
 - [[Realism in Art]]
 - [[Reggae, Dub, and Jamaican Sound System Culture]]
 - [[Renaissance Architecture and Urbanism]]
@@ -137,7 +142,7 @@
 - [[West African Drumming and Polyrhythm]]
 - [[Woodblock Printing and Relief Printmaking Beyond Japan]]
 
-## Books & Learning (130 notes)
+## Books & Learning (135 notes)
 
 - [[A Brief History of Time - Stephen Hawking]]
 - [[A Mind for Numbers - Barbara Oakley]]
@@ -165,6 +170,7 @@
 - [[Elaborative Interrogation and Self-Explanation]]
 - [[Emotional Intelligence - Daniel Goleman]]
 - [[Essentialism - Greg McKeown]]
+- [[Experiential Learning Cycle - David Kolb]]
 - [[Factfulness - Hans Rosling]]
 - [[Finite and Infinite Games - James P. Carse]]
 - [[Flow - Mihaly Csikszentmihalyi]]
@@ -210,6 +216,7 @@
 - [[Sapiens - A Brief History of Humankind - Yuval Noah Harari]]
 - [[Scale - Geoffrey West]]
 - [[Seeing Like a State - James C. Scott]]
+- [[Self-Determination Theory in Education - Deci and Ryan]]
 - [[Show Your Work - Austin Kleon]]
 - [[Silent Spring - Rachel Carson]]
 - [[Skin in the Game - Nassim Nicholas Taleb]]
@@ -252,6 +259,7 @@
 - [[The Paradox of Choice - Barry Schwartz]]
 - [[The Protege Effect and Peer-Assisted Learning]]
 - [[The Psychology of Money - Morgan Housel]]
+- [[The Reflective Practitioner - Donald Schön]]
 - [[The Republic - Plato]]
 - [[The Righteous Mind - Jonathan Haidt]]
 - [[The Scout Mindset - Julia Galef]]
@@ -259,6 +267,7 @@
 - [[The Silk Roads - Peter Frankopan]]
 - [[The Sixth Extinction - Elizabeth Kolbert]]
 - [[The Structure of Scientific Revolutions - Thomas Kuhn]]
+- [[The Timeless Way of Building - Christopher Alexander]]
 - [[The War of Art - Steven Pressfield]]
 - [[The Wealth of Nations - Adam Smith]]
 - [[Thinking in Systems - Donella Meadows]]
@@ -269,8 +278,9 @@
 - [[Zen and the Art of Motorcycle Maintenance - Robert Pirsig]]
 - [[Zero to One - Peter Thiel]]
 - [[Zettelkasten and Personal Knowledge Management]]
+- [[Zone of Proximal Development and Scaffolding - Lev Vygotsky]]
 
-## Ecology, Climate & Environmental Science (130 notes)
+## Ecology, Climate & Environmental Science (135 notes)
 
 - [[Acoustic Ecology, Bioacoustics, and Soundscape Conservation]]
 - [[Agricultural Runoff and Soil Degradation]]
@@ -282,6 +292,7 @@
 - [[Arid and Semi-Arid Desert Ecosystems]]
 - [[Atmospheric Aerosols and Global Dimming]]
 - [[Atmospheric Circulation and Jet Stream Dynamics]]
+- [[Atmospheric Rivers and Extreme Precipitation - Moisture Plumes, Orographic Lift, and Flood Risk]]
 - [[Biodiversity Hotspots and Endemism]]
 - [[Biodiversity Loss and Extinction Crisis]]
 - [[Biogeochemical Cycles and Global Feedbacks]]
@@ -308,6 +319,7 @@
 - [[Ecological Economics of Natural Resource Depletion]]
 - [[Ecological Footprint and Overshoot Day]]
 - [[Ecological Modelling and Systems Dynamics]]
+- [[Ecological Stoichiometry and Nutrient Limitation - Redfield Ratio, C-N-P Coupling, and Trophic Efficiency]]
 - [[Ecological Succession and Community Dynamics]]
 - [[Ecoregions and Biogeographic Realms]]
 - [[Ecosystem Accounting and System of Environmental-Economic Accounting]]
@@ -350,6 +362,7 @@
 - [[International Environmental Treaties and Global Governance]]
 - [[Invasive Alien Species and Ecological Novelty]]
 - [[Island Biogeography and Insular Extinctions]]
+- [[Kelp Forest Ecology and Marine Macroalgae - Grazing Urchins, Canopy Dynamics, and Coastal Carbon]]
 - [[Landscape Ecology and Habitat Connectivity]]
 - [[Light and Noise Pollution Ecotoxicology]]
 - [[Marine Protected Areas and Fisheries]]
@@ -365,6 +378,7 @@
 - [[Oceanography and Marine Systems]]
 - [[Paleoclimatology and Abrupt Climate Shifts]]
 - [[Paleoecology and Deep-Time Extinction Events]]
+- [[Peatland Hydrology and Carbon Storage - Sphagnum Bogs, Water Table Drawdown, and Smoldering Fires]]
 - [[Permafrost Thaw and Methane Hydrates]]
 - [[Pesticides, Heavy Metals and Persistent Organic Pollutants]]
 - [[Phenological Mismatch and Trophic Asynchrony]]
@@ -388,6 +402,7 @@
 - [[Sustainable Forestry and Wood Products Ecology]]
 - [[Temperate Deciduous and Mixed Forests]]
 - [[Thermal Ecology and Ectotherm Vulnerability]]
+- [[Thermohaline Circulation and AMOC Stability - Meridional Overturning, Freshwater Forcing, and Hysteresis]]
 - [[Tidal, Wave and Marine Hydrokinetic Energy]]
 - [[Trophic Cascades and Keystone Species]]
 - [[Tropical Rainforest Ecology and Canopy Dynamics]]
@@ -403,7 +418,7 @@
 - [[Wildland Preservation and Wilderness Politics]]
 - [[Wildland-Urban Interface and Fire Hazards]]
 
-## Economics, Finance & Geopolitics (130 notes)
+## Economics, Finance & Geopolitics (135 notes)
 
 - [[African Continental Free Trade Area (AfCFTA) and Emerging Growth Corridors]]
 - [[Alfred Thayer Mahan and Maritime Geostrategy - Command of the Sea and Naval Hegemony]]
@@ -428,6 +443,7 @@
 - [[Comparative Advantage and Ricardian Trade Theory]]
 - [[Constructivism in International Relations - Social Construction of Power, Anarchy, and Wendt's Formulations]]
 - [[Consumer Choice Theory - Marginal Utility, Indifference Curves, and Budget Constraints]]
+- [[Corporate Governance and Principal-Agent Dynamics - Boards, Executive Compensation, and Shareholder Activism]]
 - [[Creative Destruction and Schumpeterian Innovation]]
 - [[Credit Default Swaps (CDS) - Synthetic Derivatives, Counterparty Risk, and AIG]]
 - [[Critical Mineral Supply Chains - Rare Earths, Lithium Triangle, and Clean Energy Geostrategy]]
@@ -439,6 +455,7 @@
 - [[Dependency Theory and World Systems Analysis - Core, Periphery, and Unequal Exchange]]
 - [[Development Economics and Randomized Controlled Trials (RCTs) - Banerjee, Duflo, and Poverty Traps]]
 - [[Economic Sanctions and Financial Statecraft - SWIFT Exclusion, Asset Freezes, and Secondary Sanctions]]
+- [[Endogenous Growth Theory - Romer, Human Capital, and Increasing Returns]]
 - [[Energy Geopolitics - Nord Stream, Natural Gas Pipeline Politics, and European Energy Security]]
 - [[Export Controls, Dual-Use Technology, and Techno-Nationalism]]
 - [[Externalities and Market Failure - Pigouvian Taxes and Cap-and-Trade Systems]]
@@ -451,6 +468,7 @@
 - [[Game Theory and Oligopoly - Nash Equilibrium, Cournot, Bertrand, and Stackelberg Models]]
 - [[Game Theory in Geopolitics - Deterrence, Brinkmanship, and MAD]]
 - [[Geoeconomics of Semiconductors - EUV Lithography, TSMC, CHIPS Acts, and Chokepoint Technology]]
+- [[Geopolitics of Global Shipping and Maritime Insurance - Flags of Convenience, P&I Clubs, and Red Sea Rerouting]]
 - [[Global Supply Chains and Nearshoring - Friendshoring, Just-in-Time, and Strategic Decoupling]]
 - [[Global Tax Competition and Tax Havens - Profit Shifting, Shell Companies, and Pillar Two]]
 - [[Gross Domestic Product (GDP) - Nominal, Real, and Purchasing Power Parity (PPP)]]
@@ -500,7 +518,9 @@
 - [[Subsea Cables and Digital Geopolitics - Internet Chokepoints, Cloud Sovereignty, and Undersea Warfare]]
 - [[Supply and Demand Elasticity - Price, Income, and Cross-Price Sensitivities]]
 - [[Supply-Side Economics - The Laffer Curve and Deregulation]]
+- [[Systemic Risk and Macroprudential Regulation - Basel III, CoCo Bonds, and Stress Testing]]
 - [[Tariffs, Non-Tariff Barriers, and Modern Protectionism - Welfare Losses and Trade Wars]]
+- [[Term Structure of Interest Rates - Expectations Hypothesis, Liquidity Preference, and Yield Curves]]
 - [[Terms of Trade and the Prebisch-Singer Hypothesis - Commodity Dependency in the Global South]]
 - [[The 2008 Global Financial Crisis - Subprime Mortgages, CDOs, and Systemic Meltdown]]
 - [[The Austrian School of Economics - Mises, Hayek, and the Calculation Problem]]
@@ -536,7 +556,7 @@
 - [[Venture Capital and Private Equity - Leveraged Buyouts (LBOs), Carried Interest, and Growth Equity]]
 - [[Yield Curve Control and Financial Repression]]
 
-## History & Civilizations (130 notes)
+## History & Civilizations (135 notes)
 
 - [[Alexander the Great and the Hellenistic World]]
 - [[Ancient Egyptian Hieroglyphs and the Rosetta Stone]]
@@ -565,6 +585,7 @@
 - [[The Byzantine Empire - Constantinople, Justinian, and Corpus Juris Civilis]]
 - [[The Cambodian Genocide - Pol Pot, the Khmer Rouge, and the Killing Fields]]
 - [[The Carolingian Empire - Charlemagne and the Carolingian Renaissance]]
+- [[The Chola Dynasty - Maritime Hegemony and South Indian Temple States]]
 - [[The Civil Rights Movement - Nonviolence, Legal Desegregation, and Voting Rights]]
 - [[The Cold War - Nuclear Deterrence, Proxy Wars, and the Iron Curtain]]
 - [[The Collapse of the Soviet Union and the End of the Cold War]]
@@ -593,6 +614,7 @@
 - [[The Haitian Revolution - Toussaint Louverture and the Only Successful Slave Revolt]]
 - [[The Han Dynasty - Confucian Statecraft, Paper, and Civil Service]]
 - [[The Hanseatic League - Baltic Guilds and Northern Maritime Commerce]]
+- [[The Haudenosaunee Confederacy - The Great Law of Peace and Federalism]]
 - [[The Hellenistic Kingdom of Ptolemaic Egypt and the Library of Alexandria]]
 - [[The Holy Roman Empire - The Golden Bull, Electors, and Decentralization]]
 - [[The Inca Empire - Tawantinsuyu, Quipu, and the Qhapaq Nan]]
@@ -630,6 +652,7 @@
 - [[The Peace of Westphalia and the Birth of the Sovereign Nation-State]]
 - [[The Persian Achaemenid Empire - Cyrus the Great and the Royal Road]]
 - [[The Phoenicians - Purple Dye, Maritime Thalassocracy, and the Alphabet]]
+- [[The Polish-Lithuanian Commonwealth - Noble Democracy and Union of Lublin]]
 - [[The Protestant Reformation - Martin Luther and Religious Transformation]]
 - [[The Protestant Reformation and the Council of Trent - The Counter-Reformation]]
 - [[The Protestant Reformation and the German Peasants' War]]
@@ -644,8 +667,10 @@
 - [[The Sasanian Empire - Zoroastrian Statecraft and Roman Rivalry]]
 - [[The Scientific Revolution - Copernicus, Galileo, and Newton]]
 - [[The Scramble for Africa and European Imperialism]]
+- [[The Scythians and Eurasian Steppe Confederations]]
 - [[The September 11 Attacks and the Global War on Terror]]
 - [[The Silk Road - Ancient Afro-Eurasian Trade Networks]]
+- [[The Sogdian Merchants - Cultural Brokers of the Silk Road]]
 - [[The Song Dynasty Economic Revolution - Paper Money, Coal, and Maritime Trade]]
 - [[The Songhai Empire - Askia the Great and the Timbuktu Scholastic Center]]
 - [[The Space Race - Sputnik, Apollo, and Cold War Technopolitics]]
@@ -669,7 +694,7 @@
 - [[World War I - Trench Warfare, Alliances, and the Treaty of Versailles]]
 - [[World War II - Total War, the Holocaust, and Nuclear Weapons]]
 
-## Law, Governance & Political Science (130 notes)
+## Law, Governance & Political Science (135 notes)
 
 - [[Administrative Law and the Regulatory State]]
 - [[Alternative Dispute Resolution (ADR)]]
@@ -678,6 +703,7 @@
 - [[Antitrust and Competition Law]]
 - [[Arms Control and Disarmament Treaties]]
 - [[Authoritarianism and Totalitarianism]]
+- [[Automated Decision-Making in Administrative Law - Algorithmic Due Process, Transparency, and Judicial Review]]
 - [[Balance of Power and Geopolitics]]
 - [[Bankruptcy and Insolvency Law - Reorganization, Liquidation, and Creditor Priority]]
 - [[Bicameralism and Legislative Chambers]]
@@ -693,6 +719,7 @@
 - [[Coalition Politics and Cabinet Formation - Minimum Winning Coalitions, Minority Governments, and Veto Players]]
 - [[Common Law vs. Civil Law Traditions]]
 - [[Comparative Constitutionalism - Unamendable Clauses, Militant Democracy, and Constitutional Borrowing]]
+- [[Comparative Federalism and Asymmetric Devolution - Subnational Autonomy, Concurrent Powers, and Fiscal Transfers]]
 - [[Conflict of Laws and Private International Law - Choice of Law, Jurisdiction, and Forum Non Conveniens]]
 - [[Conservatism and Traditional Order]]
 - [[Consociationalism and Power-Sharing in Divided Societies]]
@@ -713,6 +740,7 @@
 - [[Disaster Governance and Crisis Management]]
 - [[Education Policy and Human Capital]]
 - [[Election Campaign Finance, Dark Money, and Disclosure Law]]
+- [[Election Law and Redistricting - Gerrymandering, Voting Rights Jurisprudence, and Ballot Access]]
 - [[Electoral Integrity and Democratic Transitions]]
 - [[Electoral Systems in Practice - Duverger's Law, Proportional Representation, and Ranked-Choice Voting]]
 - [[Emergency Powers and States of Exception]]
@@ -776,6 +804,7 @@
 - [[Representation and Electoral Systems]]
 - [[Republicanism and Civic Virtue]]
 - [[Resource Politics and the Rentier State - Taxation-Representation Nexus and Sovereign Patronage]]
+- [[Restorative Justice and Diversionary Courts - Victim-Offender Mediation and Community Accountability]]
 - [[Rule of Law and Constitutionalism]]
 - [[Sanctions and Economic Statecraft]]
 - [[Secession, Irredentism, and Self-Determination - Remedial Secession, Referendums, and Recognition]]
@@ -786,6 +815,7 @@
 - [[Social Movements and Collective Action]]
 - [[Socialism and Social Democracy]]
 - [[Sovereign Immunity and the Restrictive Theory of State Liability]]
+- [[Sovereign Wealth and Public Procurement Law - Anti-Bribery Frameworks, Bid Rigging, and State Contracting]]
 - [[Sovereignty and Non-Intervention]]
 - [[Space Law and Global Commons]]
 - [[State Capacity and Fragile States]]
@@ -802,9 +832,10 @@
 - [[Whistleblower Protection Laws and Qui Tam Litigation]]
 - [[World Trade Organization and Trade Law]]
 
-## Linguistics & World Languages (130 notes)
+## Linguistics & World Languages (135 notes)
 
 - [[Abjad and Alphabetic Writing Systems]]
+- [[Acoustic and Articulatory Suprasegmentals - Intonation Contours, Stress Timing, and Syllable Weight]]
 - [[African and Diaspora Languages]]
 - [[Afroasiatic and Semitic Languages]]
 - [[Albanian and Baltic Languages - Lithuanian Archaisms, Latvian Pitch, and Balkan Sprachbund]]
@@ -816,6 +847,7 @@
 - [[Areal Linguistics, Sprachbunds, and Substrate Influence]]
 - [[Armenian Language and Classical Grabar - Independent Indo-European Branch and Mesropian Script]]
 - [[Articulatory and Acoustic Phonetics]]
+- [[Austroasiatic and Munda Languages - Mon-Khmer Phylogeny, Sesquisyllables, and Register Phonation]]
 - [[Austronesian Language Family]]
 - [[Bengali, Marathi, and Regional Indo-Aryan]]
 - [[Braille and Tactile Writing Systems]]
@@ -830,6 +862,7 @@
 - [[Constructed Languages (Esperanto to Klingon)]]
 - [[Construction Grammar and Usage-Based Linguistics - Goldberg, Form-Meaning Pairings, and Idioms]]
 - [[Corpus Linguistics and Concordancing]]
+- [[Corpus-Based Historical Syntax and Diachronic Treebanks - Word Order Shift and Statistical Modeling]]
 - [[Cuneiform, Hieroglyphs, and Early Scripts]]
 - [[Deafness, Language Deprivation, and Brain Development]]
 - [[Decipherment of Ancient Scripts]]
@@ -918,6 +951,7 @@
 - [[South Slavic Languages and the Balkan Sprachbund - Bulgarian, Serbian, Macedonian, and Areal Convergence]]
 - [[South and Southeast Asian Languages]]
 - [[Spanish and Portuguese Across Continents]]
+- [[Speech Act Theory - Illocutionary Force, Performatives, and Austin-Searle Pragmatics]]
 - [[Speech Synthesis, Recognition, and Voice AI]]
 - [[Speech-Language Pathology and Clinical Linguistics]]
 - [[Stenography, Shorthand, and Rapid Writing]]
@@ -931,11 +965,12 @@
 - [[Tone Languages and Prosody]]
 - [[Translation Theory and Literary Equivalence]]
 - [[Turkish and Turkic Languages]]
+- [[Valency, Transitivity, and Argument Structure Alternations - Causatives, Applicatives, and Voice]]
 - [[Vietnamese and Austroasiatic Languages - Mon-Khmer Origins, Tonogenesis, and Chu Quoc Ngu]]
 - [[Writing Direction, Typography, and Script Reform]]
 - [[Yoruba, Igbo, and West African Languages]]
 
-## Philosophy & Mind (130 notes)
+## Philosophy & Mind (135 notes)
 
 - [[12 Japanese Wisdoms]]
 - [[Alasdair MacIntyre - After Virtue and Moral Fragmentation]]
@@ -978,6 +1013,7 @@
 - [[Free Will, Determinism, and Compatibilism]]
 - [[Friedrich Nietzsche - Will to Power and Eternal Recurrence]]
 - [[Functionalism and Multiple Realizability in Mind]]
+- [[G.E.M. Anscombe - Intention, Action Theory, and Virtue Ethics Revival]]
 - [[G.W.F. Hegel - Dialectics and the Master-Slave Dynamic]]
 - [[Gaman]]
 - [[George Berkeley - Subjective Idealism and Esse Est Percipi]]
@@ -989,6 +1025,7 @@
 - [[Hannah Arendt - The Banality of Evil and The Human Condition]]
 - [[Hara Hachi Bu]]
 - [[Hilary Putnam - Twin Earth Thought Experiment and Semantic Externalism]]
+- [[Ibn Sina (Avicenna) - The Floating Man and Essence vs Existence]]
 - [[Ichigo Ichie]]
 - [[Id, Ego, and Superego]]
 - [[Ikigai]]
@@ -1021,12 +1058,14 @@
 - [[Mono no Aware]]
 - [[Mottainai]]
 - [[Nagarjuna - Madhyamaka, Emptiness, and Dependent Origination]]
+- [[Nishida Kitaro and the Kyoto School - Pure Experience and Basho]]
 - [[Oubaitori]]
 - [[Panpsychism and Cosmopsychism in Philosophy of Mind]]
 - [[Peter Singer - Effective Altruism and Animal Liberation]]
 - [[Philippa Foot - Virtue Ethics and Natural Goodness]]
 - [[Plato's Allegory of the Cave and Theory of Forms]]
 - [[Plotinus - Neoplatonism, The One, and Emanation]]
+- [[Predictive Processing and the Bayesian Brain]]
 - [[Psychological Defense Mechanisms]]
 - [[Pyrrhonian Skepticism and Epoche - Suspension of Judgment]]
 - [[Reciprocal Determinism]]
@@ -1038,6 +1077,7 @@
 - [[Self-Monitoring Theory]]
 - [[Shinrin-Yoku]]
 - [[Shoshin]]
+- [[Simone Weil - Attention, Affliction, and Moral Gravity]]
 - [[Simone de Beauvoir - The Ethics of Ambiguity and Existential Feminism]]
 - [[Social Learning Theory]]
 - [[Soren Kierkegaard - Knight of Faith and Leap into the Absurd]]
@@ -1068,7 +1108,7 @@
 - [[William James - Pragmatism and Stream of Consciousness]]
 - [[Zhuangzi - Spontaneity, Transformation, and Perspectivism]]
 
-## Psychology & Cognitive Science (130 notes)
+## Psychology & Cognitive Science (135 notes)
 
 - [[Addiction, Reward, and Dopamine Pathways]]
 - [[Adolescent Brain Development and Identity]]
@@ -1095,6 +1135,7 @@
 - [[Cognitive Behavioral Therapy (CBT)]]
 - [[Cognitive Biases in Science and Medicine]]
 - [[Cognitive Development (Piaget and Vygotsky)]]
+- [[Cognitive Ergonomics and Human-Automation Interaction - Trust Calibration, Situation Awareness, and Out-of-the-Loop Errors]]
 - [[Cognitive Load and Multitasking]]
 - [[Cognitive Maps and Grid Cell Representations]]
 - [[Cognitive Neuroscience Methods (fMRI, EEG, TMS)]]
@@ -1112,6 +1153,7 @@
 - [[Decision Fatigue, Willpower, and Self-Regulation]]
 - [[Decision Neuroscience and Neuroeconomics]]
 - [[Default Mode Network and Mind Wandering]]
+- [[Developmental Cascades and Sensitive Periods - Experience-Expectant vs Experience-Dependent Plasticity]]
 - [[Developmental Psychopathology]]
 - [[Diagnostic Systems (DSM and ICD)]]
 - [[Eating Disorders and Body Image]]
@@ -1124,6 +1166,7 @@
 - [[Evolutionary Psychology and Adaptation]]
 - [[Face Perception and the Fusiform Face Area]]
 - [[False Memories and Eyewitness Reliability]]
+- [[Foraging Models of Memory Search and Decision-Making - Patch-Leaving, Marginal Value Theorem, and Semantic Clustering]]
 - [[Forensic and Legal Psychology]]
 - [[Group Dynamics and Collective Behavior]]
 - [[Heuristics, Biases, and Dual-Process Theory]]
@@ -1160,6 +1203,7 @@
 - [[Olfaction, Taste, and Flavor Perception]]
 - [[Operant Conditioning and Reinforcement Schedules]]
 - [[Pain Psychology and Placebo Effects]]
+- [[Perceptual Learning and Expertise - Signal Detection Theory, Criterion Shifts, and Sensory Calibration]]
 - [[Personality Disorders and Clinical Care]]
 - [[Personality Psychology and Psychodynamic Views]]
 - [[Positive Psychology and Well-Being]]
@@ -1180,6 +1224,7 @@
 - [[Psychology of Grief, Loss, and Bereavement]]
 - [[Psychology of Misinformation and Critical Thinking]]
 - [[Psychopharmacology and Neurotransmitters]]
+- [[Psychophysics and Scaling Laws - Weber-Fechner Law, Stevens' Power Law, and Threshold Estimation]]
 - [[Research Methods and the Replication Crisis]]
 - [[Schizophrenia and Psychotic Spectrum]]
 - [[Sleep Disorders and Circadian Misalignment]]
@@ -1201,13 +1246,14 @@
 - [[Visual Working Memory, Change Detection, and Capacity Limits]]
 - [[Working Memory and Executive Function]]
 
-## Religion & Comparative Spirituality (130 notes)
+## Religion & Comparative Spirituality (135 notes)
 
 - [[Aboriginal Australian Dreaming and Sacred Geography]]
 - [[Academic Study of Religion (Religious Studies)]]
 - [[Advaita Vedanta, Vishishtadvaita, and Dvaita Schools]]
 - [[Ahmadiyya Islam - Mirza Ghulam Ahmad and Messianic Reform]]
 - [[Alawite, Druze, and Yazidi Traditions]]
+- [[Alevism and the Bektashi Tradition - Anatolian Mysticism and Cem]]
 - [[Ancient Mesopotamian and Egyptian Religion]]
 - [[Anglicanism and the Church of England]]
 - [[Apocalypticism and Millenarian Movements]]
@@ -1265,6 +1311,7 @@
 - [[Korean Shamanism (Muism) and Syncretism]]
 - [[Latter-day Saints (Mormonism) and Restorationism]]
 - [[Liberation Theology and Faith-Based Social Justice]]
+- [[Lingayatism (Virashaivism) - Basava, Vachanas, and Bhakti Reform]]
 - [[Mandaeism and Living Gnostic Baptismal Traditions]]
 - [[Manichaeism and Ancient Dualist Religions]]
 - [[Mesoamerican and Andean Sacred Cosmologies]]
@@ -1319,8 +1366,11 @@
 - [[Sunni, Shia, and Islamic Legal Schools]]
 - [[Tantra and Shaktism in South Asia]]
 - [[Tenrikyo - Japanese New Religion and the Joyous Life]]
+- [[The Axial Age - Simultaneous Transformation of World Religions]]
+- [[The Dead Sea Scrolls and Second Temple Jewish Sectarianism]]
 - [[The Protestant Ethic and Sociology of Religion]]
 - [[The Protestant Reformation and Denominationalism]]
+- [[The Shakers - Millennial Communalism, Ecstatic Worship, and Craft]]
 - [[Theosophy and Modern Esoteric Syncretism - Helena Blavatsky]]
 - [[Theravada, Mahayana, and Vajrayana Buddhism]]
 - [[Tibetan Buddhism and the Dalai Lama]]
@@ -1334,7 +1384,7 @@
 - [[Zen and East Asian Buddhism]]
 - [[Zoroastrianism - Dualism and Cosmic Order]]
 
-## Science & Technology\Animal Kingdom & Zoology (130 notes)
+## Science & Technology\Animal Kingdom & Zoology (135 notes)
 
 - [[Alaskan Wood Frog Freeze Tolerance and Cryoprotectants]]
 - [[Albatross Dynamic Soaring and Oceanic Wind Gradients]]
@@ -1400,6 +1450,7 @@
 - [[Greenland Shark Longevity and Cold Water Metabolism]]
 - [[Hagfish Slime Mucin Hydrogels and Jawless Anatomy]]
 - [[Hibernation, Torpor, and Estivation]]
+- [[Hippopotamus Sudoric Acid - Pigmented Photoprotection and Microbiome Defense]]
 - [[Honeybee Waggle Dance and Spatial Vector Communication]]
 - [[Horned Lizard Blood Squirting and Myrmecophagy]]
 - [[Horseshoe Crab Hemocyanin and Evolutionary Stasis]]
@@ -1423,6 +1474,7 @@
 - [[Metamorphosis in Insects and Amphibians]]
 - [[Mimic Octopus Dynamic Morphological Deception]]
 - [[Mimicry - Batesian, Mullerian, and Aggressive Tactics]]
+- [[Monarch Butterfly Cryptochrome Magnetoreception - Transgenerational Navigation]]
 - [[Monotremes, Marsupials, and Placentals - Three Ways to Reproduce]]
 - [[Naked Mole-Rat Longevity and Cancer Resistance]]
 - [[Nautilus Neutral Buoyancy and Siphuncle Osmosis]]
@@ -1445,6 +1497,7 @@
 - [[Social Insects - The Superorganisms of Ants and Bees]]
 - [[Sockeye Salmon Olfactory Imprinting and Anadromous Osmoregulation]]
 - [[Sonar Navigation and Biosonar in Cetaceans]]
+- [[Sperm Whale Spermaceti Organ - Deep-Diving Buoyancy and Acoustic Focusing]]
 - [[Spider Silk - Natural Polymer Engineering]]
 - [[Spiders and Arachnids]]
 - [[Symbiosis - Mutualism, Commensalism, and Parasitism]]
@@ -1460,14 +1513,16 @@
 - [[The Pistol Shrimp - Acoustic Flash Weaponry]]
 - [[The Symbiosis Spectrum - Mutualism, Commensalism, and Parasitism]]
 - [[Thermal Regulation - Ectotherms vs Endotherms]]
+- [[Tuatara Third Eye and Thermoregulatory Evolution - Rhynchocephalian Morphology]]
 - [[Vampire Bat Reciprocal Altruism and Anticoagulant Saliva]]
 - [[Venom Evolution - Toxicofera Clade, Neurotoxins, and Co-evolution]]
 - [[Venomous Snakes - Viper and Elapid Delivery Systems]]
+- [[Vultures and Avian Gastric Acid - Carrion Detoxification and Obligate Scavenging]]
 - [[Weaverbird Nest Architecture and Collective Colonies]]
 - [[Whales and Cetaceans - Mammalian Ocean Giants]]
 - [[Woodpecker Shock Absorption and Hyoid Bone Suspension]]
 
-## Science & Technology\Chemistry & Elements (130 notes)
+## Science & Technology\Chemistry & Elements (135 notes)
 
 - [[Acids, Bases, and the pH Scale]]
 - [[Aerogel - The World's Lightest Solid]]
@@ -1478,6 +1533,8 @@
 - [[Alkane, Alkene, and Alkyne Chemistry]]
 - [[Aromaticity and Hückel's Rule in Benzene]]
 - [[Asymmetric Catalysis - Enantioselective Synthesis and Chiral Ligands]]
+- [[Beryllium - Alkaline Earth Stiffness, X-Ray Transparency, and Covalent Character]]
+- [[Bismuth - Diamagnetism, Hopper Crystals, and Heavy-Element Low Toxicity]]
 - [[Boron Chemistry - Electron-Deficient Clusters and Three-Center Two-Electron Bonds]]
 - [[Carbon - The Element of Life and Allotropes]]
 - [[Catalysis - Homogeneous, Heterogeneous, and Enzymatic]]
@@ -1513,6 +1570,7 @@
 - [[Free Radical Chemistry - Chain Reactions, Antioxidants, and Combustion]]
 - [[Fullerene - Buckminsterfullerene (C60)]]
 - [[Functional Groups in Organic Chemistry - Alcohols, Aldehydes, Ketones]]
+- [[Gallium and Indium - Low-Melting Post-Transition Metals and Liquid Alloys]]
 - [[Genetics and DNA - The Blueprint of Life]]
 - [[Gold and Noble Metals - Chemistry and Corrosion Resistance]]
 - [[Graphene and Carbon Nanotubes - 2D Materials]]
@@ -1550,6 +1608,7 @@
 - [[Organic Chemistry - The Carbon Skeleton]]
 - [[Organocatalysis - Proline-Mediated Enamine and Iminium Activation]]
 - [[Organometallic Chemistry - Grignard Reagents and Carbon-Carbon Bond Formation]]
+- [[Osmium and Iridium - Extreme Density and Refractory Platinum-Group Chemistry]]
 - [[Oxidation-Reduction (Redox) Reactions]]
 - [[Oxygen - The Element of Combustion and Respiration]]
 - [[Perovskite Halide Semiconductors and Defect Tolerance]]
@@ -1596,11 +1655,12 @@
 - [[Transition Metal Catalysis - Cross-Coupling and Suzuki-Miyaura Reaction]]
 - [[Transition Metal Complexes and Crystal Field Theory]]
 - [[Transition Metals - d-Block Catalysts and Colored Compounds]]
+- [[Tungsten - Highest Melting Point, Carbide Ceramics, and Filament Metallurgy]]
 - [[Water as the Universal Solvent - Polarity and Hydrogen Bonds]]
 - [[X-Ray Photoelectron Spectroscopy (XPS) - Surface Elemental Analysis]]
 - [[Zeolites - Aluminosilicate Molecular Sieves and Shape-Selective Catalysis]]
 
-## Science & Technology\Earth & Geology (130 notes)
+## Science & Technology\Earth & Geology (135 notes)
 
 - [[Accretionary Wedges and Terrane Accretion - Continental Growth]]
 - [[Alluvial Fans and Braided Rivers - Piedmont Sedimentation Systems]]
@@ -1608,6 +1668,7 @@
 - [[Atmospheric Hadley, Ferrel, and Polar Circulation Cells]]
 - [[Atolls and Coral Reef Geology - Darwin's Subsidence Theory]]
 - [[Banded Iron Formations (BIFs) and the Great Oxidation Event]]
+- [[Blue Holes and Submerged Karst Cenotes - Pleistocene Sea-Level Archives]]
 - [[Boudinage and Foliation Development in Ductile Shear Zones]]
 - [[Caldera Collapse - Crater Lake and Yellowstone Supervolcanoes]]
 - [[Caves and Karst Landscapes - Underground Water Carving]]
@@ -1638,6 +1699,7 @@
 - [[Fluvial Geomorphology - Meandering Rivers and Oxbow Lakes]]
 - [[Fossils and Fossilization - How Prehistory is Preserved]]
 - [[Fossils and the Geological Time Scale]]
+- [[Fulgurites and Lightning-Induced Glass - High-Voltage Silica Vitrification]]
 - [[Geochemical Cycling of Phosphorus and Silica - Long-Term Weathering Feedbacks]]
 - [[Geothermal Gradients, Mantle Plumes, and Flood Basalts]]
 - [[Geysers and Geothermal Energy]]
@@ -1659,6 +1721,7 @@
 - [[Loess Plateaus - Windblown Silt Deposits and Quaternary Climate]]
 - [[Magma Differentiation - Bowen's Reaction Series]]
 - [[Magnetic Field Reversals - Geomagnetic Polarity Transitions]]
+- [[Manganese Nodules and Abyssal Plain Diagenesis - Slow Polymetallic Accretion]]
 - [[Mantle Convection Cells and Plume Upwellings]]
 - [[Marine Anoxic Events - Black Shales and Ocean Deoxygenation]]
 - [[Mass Wasting - Landslides, Mudflows, and Rockfalls]]
@@ -1688,6 +1751,7 @@
 - [[Sedimentary Basin Formation - Subsidence and Stratigraphy]]
 - [[Seismic Wave Propagation - P-Waves, S-Waves, and Core Discontinuities]]
 - [[Sequence Stratigraphy - Eustatic Sea-Level Cycles and Sedimentary Architecture]]
+- [[Serpentinization and Abyssal Peridotite Hydration - Abiogenic Hydrogen Generation]]
 - [[Sinkholes - Underground Collapse and Karst Hazards]]
 - [[Sinkholes and Karst Collapse]]
 - [[Snowball Earth - Global Neoproterozoic Glaciations]]
@@ -1719,6 +1783,7 @@
 - [[The Ozone Layer and Stratospheric Chemistry]]
 - [[The Rock Cycle - Igneous, Sedimentary, and Metamorphic]]
 - [[The San Andreas Fault - Transform Tectonics]]
+- [[Tidal Bore Hydrodynamics - Convergent Estuarine Wave Propagation]]
 - [[Tidal Forces and the Moon's Gravitational Drag]]
 - [[Tides and Gravitational Pull]]
 - [[Transform Faults - Strike-Slip Mechanics and the San Andreas Fault]]
@@ -1733,7 +1798,7 @@
 - [[Weathering and Erosion]]
 - [[Zircon U-Pb Geochronology and Detrital Provenance]]
 
-## Science & Technology\Human Anatomy & Physiology (130 notes)
+## Science & Technology\Human Anatomy & Physiology (135 notes)
 
 - [[ATP Synthase - The Body's Rotary Molecular Engine]]
 - [[Acid-Base Homeostasis - Renal and Respiratory Compensation]]
@@ -1749,12 +1814,15 @@
 - [[Blood Pressure Regulation - Renin-Angiotensin-Aldosterone System]]
 - [[Blood Types and the ABO System]]
 - [[Blood Vessels - Arteries, Arterioles, Capillaries, and Veins]]
+- [[Blood-Testis Barrier and Sertoli Cell Tight Junctions - Immune Privilege]]
 - [[Bone Marrow Niche - Stromal Microenvironment and Hematopoietic Regulation]]
 - [[Bone Remodeling - Osteoblasts and Osteoclasts]]
 - [[Bone Remodeling - Osteoblasts vs Osteoclasts]]
 - [[Bone Remodeling - Osteoblasts, Osteoclasts, and RANKL]]
+- [[Bronchial Mucociliary Escalator - Ciliary Beat Frequency and Airway Clearance]]
 - [[Calcium Homeostasis - Parathyroid Hormone and Calcitonin]]
 - [[Cardiac Electrophysiology - SA Node and Purkinje Fibers]]
+- [[Carotid Body Glomus Cells - Peripheral Chemoreception and Hypoxic Ventilatory Drive]]
 - [[Cellular Respiration - How Cells Produce ATP]]
 - [[Cerebellar Motor Control - Purkinje Cells and Error Correction]]
 - [[Cerebrospinal Fluid Dynamics - Choroid Plexus and Arachnoid Villi]]
@@ -1767,6 +1835,7 @@
 - [[Esophageal Peristalsis and Swallowing Deglutition Reflexes]]
 - [[Fetal Circulation - Ductus Arteriosus, Foramen Ovale, and Placental Shunts]]
 - [[Gastric Acid Secretion - Parietal Cells and Proton Pumps]]
+- [[Golgi Tendon Organs and Muscle Spindles - Proprioceptive Stretch Reflexes]]
 - [[Growth Hormone and IGF-1 Axis - Somatotropic Linear Growth]]
 - [[Gustatory Signaling - Taste Buds and Ion Channel Receptors]]
 - [[Hematopoiesis - Pluripotent Stem Cells and Lineage Commitment]]
@@ -1777,6 +1846,7 @@
 - [[Hypothalamic-Pituitary-Adrenal (HPA) Axis and Cortisol]]
 - [[Hypothalamus - Homeostatic Integration of Hunger, Thirst, and Temperature]]
 - [[Innate Immune Phagocytosis - Macrophages, Neutrophils, and Toll-Like Receptors]]
+- [[Kupffer Cells and Hepatic Sinusoidal Clearance - Reticuloendothelial Filtration]]
 - [[Lactation and Mammary Physiology - Prolactin and Oxytocin Reflexes]]
 - [[Menstrual Cycle Endocrinology - Follicular, Ovulatory, and Luteal Phases]]
 - [[Microcirculation and Starling Forces - Capillary Filtration Dynamics]]
@@ -1866,7 +1936,7 @@
 - [[Vestibular Equilibrium - Semicircular Canals and Otolith Organs]]
 - [[Visual Phototransduction - Rhodopsin, 11-cis-Retinal, and cGMP]]
 
-## Science & Technology\Inventions & Computing (130 notes)
+## Science & Technology\Inventions & Computing (135 notes)
 
 - [[Artificial Intelligence - From Expert Systems to Neural Networks]]
 - [[Artificial Intelligence and Computing]]
@@ -1882,6 +1952,7 @@
 - [[CMOS Image Sensors - Active Pixel Photodiodes and Bayer Filters]]
 - [[CNC Machining and Additive Manufacturing - G-Code Toolpaths and Sintering]]
 - [[CPU Architecture - Pipelining, Branch Prediction, and Out-of-Order Execution]]
+- [[CRDTs - Conflict-Free Replicated Data Types in Local-First Software]]
 - [[Cloud Computing - Virtualization, Containers, and Microservices]]
 - [[Cloud Computing and Virtualization]]
 - [[Compilers and Interpreters - From Source Code to Machine Code]]
@@ -1895,6 +1966,7 @@
 - [[Database Indexing - B-Trees, LSM-Trees, and Hash Indexes]]
 - [[Database Sharding and Distributed Transactions - Two-Phase Commit (2PC)]]
 - [[Deep Learning and Large Language Models]]
+- [[Differential Privacy - Laplace Mechanism and Privacy Budgets]]
 - [[Distributed Consensus - Paxos and Raft Algorithms]]
 - [[Domain Name System (DNS) - Hierarchical Resolution and Anycast Root Servers]]
 - [[Drones and Quadcopter Flight Mechanics]]
@@ -1916,6 +1988,7 @@
 - [[Graphics Processing Units (GPUs) - SIMT Parallelism and Tensor Cores]]
 - [[HTTP-3 and QUIC - Multiplexed UDP Transport and Zero-RTT Handshakes]]
 - [[Hash Functions and Cryptographic SHA-256]]
+- [[Homomorphic Encryption - Computing on Ciphertext Without Decryption]]
 - [[Jet Propulsion and Turbofan Engines - Brayton Cycle Aerothermodynamics]]
 - [[LiDAR Systems - Time-of-Flight Laser Ranging and Point-Cloud Mapping]]
 - [[Liquid Crystal Displays (LCD) and Polarized Molecular Alignment]]
@@ -1923,6 +1996,7 @@
 - [[MEMS Accelerometers and Gyroscopes - Micro-Machined Inertial Sensing]]
 - [[Machine Learning - Supervised, Unsupervised, and Reinforcement]]
 - [[Magnetic Core Memory and the Shift to Solid-State DRAM]]
+- [[Memory-Mapped I-O and Direct Memory Access (DMA)]]
 - [[Microprocessors - The Transistor Revolution]]
 - [[Microservices Architecture and API Gateways]]
 - [[Non-Relational Databases - NoSQL, Key-Value, and Graph Stores]]
@@ -1951,6 +2025,7 @@
 - [[Renewable Energy - Solar Photovoltaics and Wind Turbines]]
 - [[Renewable Energy - Solar, Wind, and Hydroelectric]]
 - [[Robotics and Autonomous Navigation - SLAM Algorithms]]
+- [[SIMD Vector Extensions - AVX-512 and ARM Neon Parallelism]]
 - [[Satellites and the Global Positioning System (GPS)]]
 - [[Scanning Tunneling Microscopes - Seeing Individual Atoms]]
 - [[Search Engine Architecture - Web Crawling, Inverted Indexing, and PageRank]]
@@ -1999,7 +2074,7 @@
 - [[Zero-Knowledge Proofs - zk-SNARKs and Interactive Proof Systems]]
 - [[eBPF - Kernel-Level Sandboxed Observability and Networking]]
 
-## Science & Technology\Mathematics & Logic (130 notes)
+## Science & Technology\Mathematics & Logic (135 notes)
 
 - [[Abstract Algebra - Group Theory and Symmetry Operations]]
 - [[Algebraic Geometry - Affine Varieties, Ideals, and Hilbert's Nullstellensatz]]
@@ -2029,6 +2104,7 @@
 - [[Combinatorics - Pascal's Triangle, Binomial Coefficients, and Permutations]]
 - [[Complex Analysis - Cauchy Integral Formula and Analytic Continuation]]
 - [[Complex Analysis - Cauchy-Riemann Equations and Residue Theorem]]
+- [[Compressed Sensing - Sparse Signal Recovery and L1 Minimization]]
 - [[Computational Complexity - P, NP, NP-Complete, and Cook-Levin Theorem]]
 - [[Convex Optimization and Karush-Kuhn-Tucker (KKT) Conditions]]
 - [[Conway's Game of Life and Cellular Automata]]
@@ -2049,6 +2125,8 @@
 - [[Fast Fourier Transform (FFT) - Cooley-Tukey Algorithm]]
 - [[Fermat's Last Theorem - Modular Forms and Wiles' Proof]]
 - [[Finite Element Method and Weak Formulations]]
+- [[Fixed-Point Theorems - Brouwer, Banach, and Kakutani]]
+- [[Forcing in Set Theory - Independence of the Continuum Hypothesis]]
 - [[Fourier Analysis - Fourier Transform and Spectral Frequency Deconstruction]]
 - [[Fourier Series and Orthogonal Function Expansions]]
 - [[Fourier Transform and Frequency Domain Analysis]]
@@ -2068,6 +2146,7 @@
 - [[Graph Theory - Minimum Spanning Trees (Kruskal and Prim) and Flow Networks]]
 - [[Graph Theory - The Konigsberg Bridges and Eulerian Paths]]
 - [[Hamiltonian Systems and Symplectic Geometry]]
+- [[Harmonic Analysis on Groups - Pontryagin Duality and Peter-Weyl]]
 - [[Homology and Cohomology - Exact Sequences, De Rham, and Poincare Duality]]
 - [[Homotopy Type Theory and Univalent Foundations]]
 - [[Information Geometry and Fisher Information Metric]]
@@ -2121,6 +2200,7 @@
 - [[Spectral Sequences - Filtration, Pages, and Convergence]]
 - [[Stochastic Calculus - Itô's Lemma and Geometric Brownian Motion]]
 - [[Stochastic Differential Equations - Fokker-Planck and Langevin Dynamics]]
+- [[Tarski's Undefinability Theorem and Formal Truth Predicates]]
 - [[The P versus NP Problem - Complexity Classes and Verification]]
 - [[The Poincare Conjecture - Perelman's Ricci Flow Proof]]
 - [[Topology - Homeomorphism, Manifolds, and Euler Characteristic]]
@@ -2132,7 +2212,7 @@
 - [[Wavelet Theory - Continuous vs Discrete Wavelet Transforms and Multiresolution]]
 - [[Zermelo-Fraenkel Set Theory (ZFC) and the Axiom of Choice]]
 
-## Science & Technology\Medicine & Disease (130 notes)
+## Science & Technology\Medicine & Disease (135 notes)
 
 - [[Acute Kidney Injury - Prerenal, Intrinsic Tubular Necrosis, and Postrenal Causes]]
 - [[Acute Respiratory Distress Syndrome (ARDS) - Diffuse Alveolar Damage]]
@@ -2196,6 +2276,7 @@
 - [[Hemophilia A and B - Factor VIII and IX Deficiencies]]
 - [[Hemostasis and Thrombosis - Coagulation Cascades and Platelet Aggregation]]
 - [[Hepatitis B and C - Viral Persistence, Hepatocellular Carcinoma, and Antivirals]]
+- [[Hereditary Hemochromatosis - HFE Mutations and Systemic Iron Overload]]
 - [[Human Immunodeficiency Virus (HIV) - CD4 Depletion and Viral Life Cycle]]
 - [[Huntington's Disease - CAG Trinucleotide Repeats and Striatal Degeneration]]
 - [[Hypertension - Essential Pathogenesis and End-Organ Damage]]
@@ -2206,6 +2287,7 @@
 - [[Ischemic Stroke - Penumbra, Thrombolysis, and Thrombectomy]]
 - [[Leukemia and Lymphoma - Hematologic Malignancies and Blast Crises]]
 - [[Malaria - Plasmodium Falciparum Cycle and Erythrocytic Schizogony]]
+- [[Malignant Hyperthermia - RYR1 Calcium Channelopathy and Dantrolene Rescue]]
 - [[Medical Imaging - X-Rays, CT Scans, and MRI Physics]]
 - [[Mental Health Disorders - Neurochemistry and Treatment]]
 - [[Migraine Pathophysiology - Cortical Spreading Depression and CGRP Signaling]]
@@ -2241,7 +2323,9 @@
 - [[Stem Cell Biology - Pluripotency, Yamanaka Factors, and Regenerative Medicine]]
 - [[Stem Cells and Regenerative Medicine]]
 - [[Stem Cells and Tissue Regeneration]]
+- [[Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis - Keratinocyte Apoptosis]]
 - [[Stroke - Ischemic Blockage vs Hemorrhagic Bleed]]
+- [[Takotsubo Cardiomyopathy - Catecholamine Surge and Apical Ballooning]]
 - [[The Blood-Brain Barrier - Selective Neuroprotection]]
 - [[The Discovery and Science of Anesthesia]]
 - [[The History of Antibiotics - Alexander Fleming and Penicillin]]
@@ -2252,6 +2336,7 @@
 - [[The Inflammatory Response - Redness, Heat, Swelling, and Pain]]
 - [[Thyroid Disorders - Graves' Disease vs Hashimoto's Thyroiditis]]
 - [[Tuberculosis - Mycobacterium Pathogenesis, Caseous Granulomas, and Latency]]
+- [[Tumor Lysis Syndrome - Hyperkalemia, Hyperuricemia, and Rasburicase Therapy]]
 - [[Type 1 vs Type 2 Diabetes Mellitus - Pathophysiology and Complications]]
 - [[Vaccine Mechanisms - Adjuvants, mRNA Platforms, and Herd Immunity]]
 - [[Vaccine Technologies - Attenuated, mRNA, and Viral Vector Platforms]]
@@ -2265,7 +2350,7 @@
 - [[mRNA Lipid Nanoparticle Therapeutics - Delivery Physics and Nucleoside Modification]]
 - [[p53 - The Guardian of the Genome and Cancer Suppression]]
 
-## Science & Technology\Physics & Mechanics (130 notes)
+## Science & Technology\Physics & Mechanics (135 notes)
 
 - [[Acoustic Levitation and Standing-Wave Radiation Pressure]]
 - [[Acoustics - Resonance, Harmonic Overtones, and the Speed of Sound]]
@@ -2277,6 +2362,7 @@
 - [[Archimedes' Principle and Buoyancy]]
 - [[Bernoulli's Principle - Fluid Dynamics and Airplane Wings]]
 - [[Bernoulli's Principle and Aerodynamic Lift]]
+- [[Berry Phase and Geometric Phases in Quantum Mechanics]]
 - [[Blackbody Radiation and Planck's Law]]
 - [[Bose-Einstein Condensates and Matter-Wave Coherence]]
 - [[Boundary Layer Theory and Aerodynamic Flow Separation]]
@@ -2307,6 +2393,7 @@
 - [[Electromagnetism - Motors and Generators]]
 - [[Energy - Kinetic, Potential, and Conservation]]
 - [[Fermi-Dirac Statistics and Electron Degeneracy Pressure]]
+- [[Feshbach Resonances and Tunable Ultracold Atomic Interactions]]
 - [[Fluid Dynamics - Navier-Stokes Equations and Turbulence]]
 - [[Fluid Dynamics and Bernoulli's Principle]]
 - [[Friction - Static, Kinetic, and Fluid Drag]]
@@ -2320,6 +2407,7 @@
 - [[Hooke's Law and Harmonic Oscillators]]
 - [[Josephson Effect and SQUID Magnetometry]]
 - [[Karman Vortex Street and Periodic Vortex Shedding]]
+- [[Kibble-Zurek Mechanism - Topological Defects in Phase Transitions]]
 - [[Kinetic vs Potential Energy - Conservation of Mechanical Energy]]
 - [[Lagrangian Mechanics and Generalized Coordinates]]
 - [[Landauer's Principle - Thermodynamics of Information Erasure]]
@@ -2340,6 +2428,7 @@
 - [[Particle Accelerators - Cyclotrons and Synchrotrons]]
 - [[Particle Accelerators and the Large Hadron Collider]]
 - [[Pascal's Law and Hydraulic Systems]]
+- [[Phonons and Lattice Vibrations - Debye Model and Thermal Conductivity]]
 - [[Piezoelectricity and Electromechanical Transducers]]
 - [[Plasma Physics - Debye Shielding, Tokamaks, and Magnetic Confinement]]
 - [[Polarization of Light and Brewster's Angle]]
@@ -2350,6 +2439,7 @@
 - [[Quantum Mechanics - The Bizarre Subatomic Realm]]
 - [[Quantum Teleportation and Entanglement Networks]]
 - [[Quantum Tunneling and Alpha Decay]]
+- [[Rabi Oscillations and Ramsey Interferometry in Two-Level Systems]]
 - [[Radioactivity and Nuclear Fission]]
 - [[Rayleigh-Taylor and Kelvin-Helmholtz Fluid Instabilities]]
 - [[Relativistic Mechanics - Four-Vectors, Invariant Mass, and Relativistic Doppler]]
@@ -2398,7 +2488,7 @@
 - [[Wave Mechanics - The Doppler Effect, Huygens' Principle, and Diffraction]]
 - [[Wave-Particle Duality and the Double-Slit Experiment]]
 
-## Science & Technology\Plant Biology & Ecology (130 notes)
+## Science & Technology\Plant Biology & Ecology (135 notes)
 
 - [[Adaptive Radiation and Niche Partitioning in Island Floras]]
 - [[Algae and Phytoplankton - The Ocean's Lungs]]
@@ -2409,6 +2499,7 @@
 - [[Apomixis and Clonal Reproduction in Angiosperms]]
 - [[Azolla Fern Symbiosis and Paleoclimate Carbon Drawdown]]
 - [[Bacteria and Archaea - The Microscopic Pioneers]]
+- [[Bamboos and Semelparous Gregarious Flowering - Multi-Decadal Synchrony]]
 - [[Baobab Water Storage and Pachycaul Trunk Anatomy]]
 - [[Biogeochemical Cycles - Carbon, Nitrogen, and Phosphorus Cycles]]
 - [[Biological Invasions - The Enemy Release Hypothesis and Biodiversity Loss]]
@@ -2497,8 +2588,10 @@
 - [[Plant Hormones - Auxin and Polar Tropisms]]
 - [[Plant Hormones - Auxin, Gibberellin, Cytokinin, and Ethylene]]
 - [[Plant Senescence, Abscission, and Autumnal Anthocyanin Synthesis]]
+- [[Plant Vacuolar Turgor and Rapid Nastic Movements - Motor Cell Osmoregulation]]
 - [[Plant Vascular Systems - Xylem Cohesion-Tension Theory]]
 - [[Plant Vascular Systems - Xylem, Phloem, and Transpiration Pull]]
+- [[Plant Volatile Terpenoids and Isoprene Emission - Thermal Stress Protection]]
 - [[Plant-Pollinator Networks and Buzz Pollination]]
 - [[Pollination Syndromes - Coevolution with Animals]]
 - [[Rainforest Canopies - Layered Biodiversity]]
@@ -2511,8 +2604,10 @@
 - [[Seed Dormancy and Germination - Abscisic Acid and Imbibition]]
 - [[Seed Dormancy, Stratification, and Scarification]]
 - [[Sensitive Plant (Mimosa pudica) Seismonasty and Action Potentials]]
+- [[Sequoia and Coast Redwood Fog Stripping - Foliar Water Uptake at Canopy Heights]]
 - [[Stomata and Guard Cells - Regulating Gas Exchange]]
 - [[Stomatal Mechanics - Guard Cells and Abscisic Acid]]
+- [[Strangler Fig Hemiepiphytic Growth - Host Envelopment and Canopy Competition]]
 - [[Strigolactones - Shoot Branching and Rhizosphere Signaling]]
 - [[Sundew Mucilage Glands and Rapid Thigmonasty]]
 - [[The Carbon Cycle - Atmospheric, Terrestrial, and Oceanic Reservoirs]]
@@ -2531,7 +2626,7 @@
 - [[Xylem Cavitation, Embolism, and Plant Hydraulic Failure]]
 - [[Xylem and Phloem - The Plant Vascular Plumbing]]
 
-## Science & Technology\Prehistory & Dinosaurs (130 notes)
+## Science & Technology\Prehistory & Dinosaurs (135 notes)
 
 - [[Acrocanthosaurus and Carcharodontosaurid Evolution]]
 - [[Allosaurus - Apex Predator of the Jurassic]]
@@ -2546,6 +2641,7 @@
 - [[Archaeopteryx lithographica - The Urvogel Transition]]
 - [[Argentinosaurus and Titanosaur Sauropod Paleobiology]]
 - [[Australopithecus afarensis and Early Hominin Bipedalism]]
+- [[Azolla Event - Eocene Arctic Fern Bloom and Global Cooling]]
 - [[Baryonyx walkeri - Fish-Eating Spinosaurid Specializations]]
 - [[Basilosaurus - Elongated Eocene Pelagic Whale]]
 - [[Borealopelta markmitchelli and Nodosaur Taphonomy]]
@@ -2558,6 +2654,7 @@
 - [[Chicxulub Asteroid Impact - Iridium Layer and Nuclear Winter]]
 - [[Coelacanths and Devonian Sarcopterygian Fish]]
 - [[Conodonts - Microfossil Jaw Elements and Paleozoic Biostratigraphy]]
+- [[Cretaceous Terrestrial Revolution - Angiosperms and Pollinator Coevolution]]
 - [[Crocodylomorph Diversity - Deinosuchus, Simosuchus, and Notosuchians]]
 - [[Deinonychus and the Dinosaur Renaissance]]
 - [[Dimetrodon and Synapsid Sail Thermoregulation]]
@@ -2573,6 +2670,7 @@
 - [[Eurypterids - Sea Scorpions of the Paleozoic]]
 - [[Feather Evolution and Dinosaur Coloration - Melanosomes and Sinosauropteryx]]
 - [[Gorgonopsids and Permian Saber-Toothed Therapsids]]
+- [[Great Oxidation Event - Cyanobacteria and Banded Iron Formations]]
 - [[Hadrosaur Crests and Parasaurolophus Resonance Chambers]]
 - [[Hallucigenia and Cambrian Lobopodian Origins]]
 - [[Helicoprion and Permian Tooth-Whorl Sharks]]
@@ -2583,11 +2681,13 @@
 - [[Ice Age Megafauna - Woolly Mammoths and Saber-Toothed Cats]]
 - [[Ichthyosaur Convergent Evolution - Thunniform Swimming and Giant Eyes]]
 - [[Ichthyosaurs - Convergent Marine Super-Swimmers]]
+- [[Ichthyostega and Acanthostega - Polydactyly in Early Tetrapods]]
 - [[Iguanodon bernissartensis and Early Dinosaur Paleontology]]
 - [[Iguanodontians and Hadrosaurs - Duck-Billed Mastery]]
 - [[Lagerstatten Preservation - Amber, Phosphatization, and Pyritization]]
 - [[Leedsichthys problematicus - Giant Jurassic Filter Feeder]]
 - [[Maiasaura peeblesorum and Dinosaur Nesting Colonies]]
+- [[Mammalian Middle Ear Evolution - From Synapsid Jaw to Ossicles]]
 - [[Mammalian Radiation in the Early Paleogene]]
 - [[Mass Extinctions - The Big Five in Earth's History]]
 - [[Megalodon - Otodus Carcharodon Dentition and Bite Force]]
@@ -2664,7 +2764,7 @@
 - [[Woolly Mammoth (Mammuthus primigenius) Cold Adaptations]]
 - [[Yi qi and Scansoriopterygidae - Membranous-Winged Theropods]]
 
-## Science & Technology\Space & Astronomy (130 notes)
+## Science & Technology\Space & Astronomy (135 notes)
 
 - [[Accretion Disks and Magnetorotational Instability]]
 - [[Active Galactic Nuclei (AGN) and Blazar Relativistic Jets]]
@@ -2674,6 +2774,7 @@
 - [[Arecibo Message and Breakthrough Listen Optical SETI]]
 - [[Asteroids, Meteors, and Meteorites]]
 - [[Astrobiology - The Search for Extraterrestrial Life]]
+- [[Astrometry and Gaia - Microarcsecond Parallax and Galactic Archaeology]]
 - [[Baryon Acoustic Oscillations (BAO) and Cosmic Web]]
 - [[Big Bang Nucleosynthesis - Primordial Light Element Abundances]]
 - [[Binary Star Mass Transfer and Roche Lobe Overflow]]
@@ -2684,9 +2785,11 @@
 - [[Comet Nucleus Chemistry - Sublimation and Ion Tails]]
 - [[Comets - Dirty Snowballs of the Solar System]]
 - [[Contact Binary Stars and Common Envelope Evolution]]
+- [[Core-Collapse Supernovae - Neutrino-Driven Shock Revival]]
 - [[Cosmic Dust, Silicates, and Interstellar Extinction]]
 - [[Cosmic Inflation - The Exponential First Second]]
 - [[Cosmic Inflation Theory and Primordial Perturbations]]
+- [[Cosmic Neutrino Background and Relic Neutrino Decoupling]]
 - [[Cosmic Rays - High-Energy Particles]]
 - [[Cosmic Rays - Ultra-High-Energy Particles from Deep Space]]
 - [[Dark Energy and the Accelerating Expansion]]
@@ -2694,6 +2797,7 @@
 - [[Dark Matter - The Invisible Web of the Universe]]
 - [[Dark Matter Evidence - Galactic Rotation Curves and Bullet Cluster]]
 - [[Diamond Rain on Neptune and Uranus]]
+- [[Dynamical Friction - Chandrasekhar Drag in Galactic Nuclei]]
 - [[Eddington Luminosity Limit and Radiation-Driven Winds]]
 - [[Enceladus Cryovolcanic Plumes and Hydrothermal Activity]]
 - [[Europa and Enceladus - Subsurface Oceans and Cryovolcanism]]
@@ -2750,6 +2854,7 @@
 - [[Red Giant Helium Flash and Asymptotic Giant Branch Stars]]
 - [[Roche Limit and Tidal Fragmentation of Moons]]
 - [[Rogue Planets - Nomad Worlds of Interstellar Space]]
+- [[Rossiter-McLaughlin Effect - Spin-Orbit Alignment of Exoplanets]]
 - [[Saturn - Rings and Moons]]
 - [[Solar Dynamo - The 11-Year Schwabe Cycle and Butterfly Diagram]]
 - [[Solar Eclipses and Lunar Eclipses]]
@@ -2797,7 +2902,7 @@
 - [[Wolf-Rayet Stars and Luminous Blue Variables]]
 - [[X-Ray Binaries and Microquasars - Accreting Compact Objects]]
 
-## Sociology & Anthropology (130 notes)
+## Sociology & Anthropology (135 notes)
 
 - [[Acoustic Anthropology, Soundscapes, and Sensory Ethnography]]
 - [[Actor-Network Theory and Latour]]
@@ -2861,12 +2966,14 @@
 - [[Immigration and Integration]]
 - [[Incarceration and Mass Imprisonment]]
 - [[Informal Economies and Shadow Markets]]
+- [[Infrastructure Studies and the Anthropology of Logistics - Supply Corridors, Breakdown, and Maintenance]]
 - [[Institutions and Organizational Theory]]
 - [[Intersectionality]]
 - [[Kinship, Marriage and Family Anthropology]]
 - [[Labeling Theory and Deviance]]
 - [[Language and Culture]]
 - [[Linguistic Anthropology and Speech Communities]]
+- [[Maritime Anthropology and Seafaring Communities - Shipboard Hierarchies, Artisanal Fisheries, and Coastal Commons]]
 - [[Masculinities and Men's Studies]]
 - [[Material Culture Studies]]
 - [[Media and Society]]
@@ -2874,6 +2981,7 @@
 - [[Medicalization, Pharmaceuticalization, and Biopower]]
 - [[Migration and Diaspora Studies]]
 - [[Modernity and Social Change]]
+- [[Moral Economy and Subsistence Ethics - E.P. Thompson, James C. Scott, and Everyday Resistance]]
 - [[Moral Panics and Media Amplification]]
 - [[Morality Sociology]]
 - [[Multispecies Ethnography and Human-Animal Relations]]
@@ -2888,6 +2996,7 @@
 - [[Poststructuralism and Sociology]]
 - [[Poverty and Inequality]]
 - [[Public Sociology]]
+- [[Quantification, Commensuration, and the Sociology of Metrics - Rankings, Audits, and Reactivity]]
 - [[Queer Theory and Sociology]]
 - [[Racial Formation Theory]]
 - [[Reflexivity in Anthropology]]
@@ -2911,6 +3020,7 @@
 - [[Sociology of Leisure, Tourism and Play]]
 - [[Sociology of Mental Health and Illness]]
 - [[Sociology of Morality and Social Values]]
+- [[Sociology of Scientific Knowledge and Laboratory Ethnography - Fact Construction, Controversy, and Epistemic Cultures]]
 - [[Sociology of Socialization and Human Development]]
 - [[Sociology of Time and Temporal Structures]]
 - [[Sociology of War and Military Institutions]]
@@ -2930,7 +3040,7 @@
 - [[Work, Labor and Occupations]]
 - [[World-Polity Theory and Global Institutional Isomorphism]]
 
-## World Literature & Mythology (130 notes)
+## World Literature & Mythology (135 notes)
 
 - [[Aesop's Fables and Ancient Moral Allegory]]
 - [[African Oral Storytelling - The Anansi Cycle, Moral Proverbs, and Animal Fables]]
@@ -3008,6 +3118,7 @@
 - [[Slavic Folklore - Baba Yaga, Koschei the Deathless, and the Firebird]]
 - [[Slavic Mythology - Perun, Veles, and the World Tree]]
 - [[Structural Narratology - Vladimir Propp and the Morphology of the Folktale]]
+- [[Tamil Sangam Literature - Akam, Puram, and Dravidian Poetics]]
 - [[Tang Dynasty Poetry - Li Bai, Du Fu, and Classical Chinese Verse]]
 - [[Tartuffe and The Misanthrope - Molière and Neoclassical Character Comedy]]
 - [[The Aeneid - Virgil, Roman Imperial Destiny, and Pietas]]
@@ -3017,6 +3128,7 @@
 - [[The Brothers Karamazov - Fyodor Dostoevsky, The Grand Inquisitor, and Moral Philosophy]]
 - [[The Canterbury Tales - Geoffrey Chaucer, Middle English Pilgrimage, and Estate Satire]]
 - [[The Castle of Otranto - Horace Walpole and the Birth of the Gothic Novel]]
+- [[The Conference of the Birds - Farid ud-Din Attar and Sufi Allegory]]
 - [[The Decameron - Giovanni Boccaccio, Plague Literature, and Vernacular Humanism]]
 - [[The Divine Comedy - Dante's Inferno, Purgatorio, and Paradiso]]
 - [[The Epic of Gilgamesh - Uruk, Enkidu, the Cedar Forest, and the Quest for Immortality]]
@@ -3028,6 +3140,7 @@
 - [[The Homeric Hymns - Pan, Demeter, Dionysus, and Archaic Greek Religious Devotion]]
 - [[The Iliad and The Odyssey - Homeric Epic and Oral Tradition]]
 - [[The Kalevala - Elias Lönnrot, Finnish National Epic, and the Sampo Myth]]
+- [[The Knight in the Panther's Skin - Shota Rustaveli and Georgian Epic]]
 - [[The Latin American Boom - Cortázar, Vargas Llosa, and Fuentes]]
 - [[The Lusiads (Os Lusíadas) - Luís de Camões, Portuguese Maritime Age, and Epic Humanism]]
 - [[The Mahabharata and The Ramayana - Sanskrit Epics of Dharma]]
@@ -3040,6 +3153,7 @@
 - [[The Pilgrim's Progress - John Bunyan, Spiritual Allegory, and Puritan Narrative]]
 - [[The Plays of Plautus and Terence - Roman Fabula Palliata, Stock Characters, and New Comedy]]
 - [[The Plays of William Shakespeare - Tragedy, Soliloquy, and the Globe]]
+- [[The Poetics of Aristotle - Mimesis, Catharsis, and Tragic Structure]]
 - [[The Popol Vuh - Maya K'iche' Creation Myth, the Hero Twins, and Xibalba]]
 - [[The Prince and The Mandrake - Niccolò Machiavelli and Political Satire]]
 - [[The Prose of Franz Kafka - The Trial, The Metamorphosis, and Bureaucratic Alienation]]
@@ -3052,6 +3166,7 @@
 - [[The Sound and the Fury - William Faulkner and Southern Gothic Modernism]]
 - [[The Tale of Genji - Murasaki Shikibu and Heian Courtly Elegance]]
 - [[The Tale of the Bamboo Cutter (Taketori Monogatari) and Early Japanese Prose]]
+- [[The Tale of the Heike - Samurai Epic and Buddhist Impermanence]]
 - [[The Trickster Archetype - Comparative Analysis of Anansi, Hermes, Coyote, and Loki]]
 - [[The Underworld Journey (Katabasis) - Descent into Hades, Inanna, Orpheus, and Dante]]
 - [[Theatre of the Absurd - Beckett, Ionesco, and Existential Drama]]
