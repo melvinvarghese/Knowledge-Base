@@ -196,6 +196,10 @@ fs.writeFileSync(
   path.join(out, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`
 );
+fs.writeFileSync(
+  path.join(out, 'ads.txt'),
+  'google.com, pub-9405350258891799, DIRECT, f08c47fec0942fa0\n'
+);
 const nm = path.join(here, 'node_modules');
 const vend = path.join(out, 'vendor');
 fs.mkdirSync(path.join(vend, 'katex'), { recursive: true });
