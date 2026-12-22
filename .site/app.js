@@ -50,7 +50,7 @@ const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentC
 function folderLi(node) {
   const li = document.createElement('li');
   li.className = 'folder'; li.dataset.path = node.path;
-  li.innerHTML = `<button class="row" type="button">${chev}<span class="name">${esc(node.name)}</span><span class="count">${node.total}</span></button><ul></ul>`;
+  li.innerHTML = `<button class="row" type="button" aria-expanded="false">${chev}<span class="name">${esc(node.name)}</span><span class="count">${node.total}</span></button><ul></ul>`;
   li.querySelector('.row').addEventListener('click', () => { toggleFolder(node.path); });
   liByPath.set(node.path, li);
   return li;
@@ -70,14 +70,20 @@ function fillFolder(node) {
 function toggleFolder(path, force) {
   const li = liByPath.get(path); if (!li) return;
   fillFolder(folderNodes.get(path));
-  li.classList.toggle('open', force ?? !li.classList.contains('open'));
+  const open = li.classList.toggle('open', force ?? !li.classList.contains('open'));
+  const btn = li.querySelector(':scope > .row');
+  if (btn) btn.setAttribute('aria-expanded', String(open));
 }
 function openFolder(path) {
   if (!path) return;
   const parent = path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '';
   openFolder(parent);
   if (!liByPath.has(path)) return;
-  fillFolder(folderNodes.get(path)); liByPath.get(path).classList.add('open');
+  fillFolder(folderNodes.get(path));
+  const li = liByPath.get(path);
+  li.classList.add('open');
+  const btn = li.querySelector(':scope > .row');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
 }
 function buildTree() {
   treeEl.innerHTML = '<ul class="tree" id="treeRoot"></ul>';
@@ -115,7 +121,12 @@ const crumbs = (folder, last) => {
 const itemHtml = (n, showFolder) => `<a class="item" href="${noteHref(n)}"><b>${esc(n.t)}</b>${n.s ? `<span>${esc(n.s)}</span>` : ''}${showFolder ? `<em>${esc(n.f.split('/').join(' / '))}</em>` : ''}</a>`;
 const chipsHtml = (tags) => tags.map((t) => `<a class="chip" href="#/tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('');
 const setTitle = (t) => { document.title = t ? `${t} · Knowledge Base` : 'Knowledge Base'; };
-function done(id) { curId = id; markActive(id); window.scrollTo(0, 0); tocEl.innerHTML = ''; }
+function done(id) {
+  curId = id; markActive(id); window.scrollTo(0, 0); tocEl.innerHTML = '';
+  document.body.classList.remove('has-toc');
+  const ae = document.activeElement;
+  if (ae && ae.closest('.sidebar')) $('#main').focus({ preventScroll: true });
+}
 function more(list, render, mount, step = 60) {
   let shown = 0;
   const btn = document.createElement('button'); btn.className = 'btn'; btn.style.marginTop = '12px';
@@ -130,7 +141,13 @@ function home() {
   const tagCount = new Map();
   notes.forEach((n) => n.g.forEach((t) => tagCount.set(t, (tagCount.get(t) || 0) + 1)));
   const topTags = [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 36);
-  const recent = notes.filter((n) => n.c).sort((a, b) => b.c.localeCompare(a.c) || byTitle(a, b)).slice(0, 8);
+  const newest = notes.filter((n) => n.c).sort((a, b) => b.c.localeCompare(a.c) || byTitle(a, b));
+  const seenDom = new Set(), recent = [];
+  for (const n of newest) {
+    const dom = (n.f || '').split('/')[0];
+    if (!seenDom.has(dom)) { seenDom.add(dom); recent.push(n); if (recent.length >= 8) break; }
+  }
+  for (const n of newest) { if (recent.length >= 8) break; if (!recent.includes(n)) recent.push(n); }
   const words = notes.reduce((s, n) => s + n.w, 0);
   view.innerHTML = `
   <section class="hero">
@@ -161,7 +178,7 @@ function folder(path) {
   setTitle(node.name); done(null); openFolder(path);
   const subs = subfolders(node);
   view.innerHTML = `<div class="article" style="max-width:900px">${crumbs(node.parent ? node.parent.path : '', node.name)}
-    <header><div class="eyebrow">${iconFor(node.name)} Folder</div><h1 style="font:500 clamp(30px,4.4vw,44px)/1.1 var(--serif);margin:8px 0 6px">${esc(node.name)}</h1><p style="color:var(--muted);margin:0 0 28px">${plural(node.total, 'note')}${subs.length ? ` in ${plural(subs.length, 'section')}` : ''}</p></header>
+    <header><div class="eyebrow">${iconFor(node.name)} Folder</div><h1 class="view-title">${esc(node.name)}</h1><p style="color:var(--muted);margin:0 0 28px">${plural(node.total, 'note')}${subs.length ? ` in ${plural(subs.length, 'section')}` : ''}</p></header>
     ${subs.length ? `<div class="grid" style="margin-bottom:34px">${subs.map((f) => `<a class="card" style="--hue:${hueOf((path || f.name).split('/')[0])}" href="${folderHref(f.path)}"><span class="ico">${iconFor(f.name)}</span><h3>${esc(f.name)}</h3><small>${plural(f.total, 'note')}</small></a>`).join('')}</div>` : ''}
     ${node.notes.length ? `<div class="list" id="flist"></div>` : ''}</div>`;
   if (node.notes.length) more(node.notes, (n) => itemHtml(n, false), $('#flist'), 80);
@@ -170,7 +187,7 @@ function folder(path) {
 function tag(t) {
   const k = norm(t); const list = notes.filter((n) => n._g.includes(k)).sort(byTitle);
   setTitle('#' + t); done(null);
-  view.innerHTML = `<div class="article" style="max-width:900px"><nav class="crumbs"><a href="#/">Home</a><i>/</i><span>Topics</span></nav><div class="eyebrow">Topic</div><h1 style="font:500 clamp(30px,4.4vw,44px)/1.1 var(--serif);margin:8px 0 6px">#${esc(t)}</h1><p style="color:var(--muted);margin:0 0 24px">${plural(list.length, 'note')}</p><div class="list" id="tlist"></div></div>`;
+  view.innerHTML = `<div class="article" style="max-width:900px"><nav class="crumbs"><a href="#/">Home</a><i>/</i><span>Topics</span></nav><div class="eyebrow">Topic</div><h1 class="view-title">#${esc(t)}</h1><p style="color:var(--muted);margin:0 0 24px">${plural(list.length, 'note')}</p><div class="list" id="tlist"></div></div>`;
   if (list.length) more(list, (n) => itemHtml(n, true), $('#tlist'), 80); else $('#tlist').innerHTML = '<p class="notfound">No notes with this topic.</p>';
 }
 
@@ -222,6 +239,7 @@ async function note(path) {
   prose.querySelectorAll('.anchor').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.h).scrollIntoView({ behavior: 'smooth' }); }));
   renderMath(prose);
   if (heads.length > 2) {
+    document.body.classList.add('has-toc');
     tocEl.innerHTML = '<h4>On this page</h4>' + heads.map((h) => `<a href="#" class="${h.tagName === 'H3' ? 'l3' : ''}" data-h="${h.id}">${esc(h.textContent.replace(/^#/, ''))}</a>`).join('');
     tocEl.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(a.dataset.h).scrollIntoView({ behavior: 'smooth' }); }));
   }
@@ -241,8 +259,12 @@ function spy() {
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { spy(); ticking = false; }); } }, { passive: true });
 
 // ---------- router ----------
+function setNav(open) {
+  document.body.classList.toggle('nav-open', open);
+  $('#menuBtn').setAttribute('aria-expanded', String(open));
+}
 function route() {
-  document.body.classList.remove('nav-open');
+  setNav(false);
   const h = location.hash.slice(1) || window.__KB_INITIAL_ROUTE__ || '/';
   const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
   if (h.startsWith('/n/')) note(dec(h.slice(3)));
@@ -254,15 +276,17 @@ function randomNote() { const n = notes[Math.floor(Math.random() * notes.length)
 
 // ---------- search palette ----------
 const pal = $('#palette'), qIn = $('#q'), resEl = $('#results');
-let sel = 0, shownHits = [];
+let sel = 0, shownHits = [], lastFocus = null;
 async function openPalette() {
+  lastFocus = document.activeElement;
   pal.hidden = false; qIn.value = ''; qIn.focus(); renderResults('');
   if (!texts) { try { texts = await (await fetch('data/search.json')).json(); renderResults(qIn.value); } catch (e) { texts = []; } }
 }
-const closePalette = () => { pal.hidden = true; };
+const closePalette = () => { if (!pal.hidden) { pal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); } };
 function snippetAt(i, toks) {
   const t = texts && texts[i]; if (!t) return notes[i].s;
-  const pos = toks.map((k) => t.indexOf(k)).filter((x) => x >= 0).sort((a, b) => a - b)[0];
+  const low = t.toLowerCase();
+  const pos = toks.map((k) => low.indexOf(k)).filter((x) => x >= 0).sort((a, b) => a - b)[0];
   if (pos == null) return notes[i].s;
   const s = Math.max(0, pos - 50); return (s ? '…' : '') + t.slice(s, s + 160) + '…';
 }
@@ -279,7 +303,7 @@ function renderResults(raw) {
   for (const n of notes) {
     let s = 0;
     if (n._t === q) s += 100; else if (n._t.startsWith(q)) s += 60; else if (n._t.includes(q)) s += 40;
-    for (const k of toks) { if (n._t.includes(k)) s += 12; if (n._g.some((g) => g.includes(k))) s += 5; if (texts && texts[n.i]) { const tx = texts[n.i]; let c = 0, p = -1; while (c < 5 && (p = tx.indexOf(k, p + 1)) >= 0) c++; s += c * 1.2; } }
+    for (const k of toks) { if (n._t.includes(k)) s += 12; if (n._g.some((g) => g.includes(k))) s += 5; if (texts && texts[n.i]) { const tx = texts[n.i].toLowerCase(); let c = 0, p = -1; while (c < 5 && (p = tx.indexOf(k, p + 1)) >= 0) c++; s += c * 1.2; } }
     if (toks.every((k) => n._t.includes(k))) s += 20;
     if (s >= 5) scored.push([s, n]);
   }
@@ -304,12 +328,12 @@ addEventListener('keydown', (e) => {
 // ---------- chrome ----------
 $('#searchBtn').onclick = openPalette;
 $('#randomBtn').onclick = randomNote;
-$('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
-$('#scrim').onclick = () => document.body.classList.remove('nav-open');
+$('#menuBtn').onclick = () => { const open = !document.body.classList.contains('nav-open'); setNav(open); if (open) $('#filter').focus(); };
+$('#scrim').onclick = () => setNav(false);
 $('#themeBtn').onclick = () => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = t; try { localStorage.setItem('kb-theme', t); } catch (e) {}
-  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#13110f' : '#faf7f2';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b1017' : '#f3f6fa';
 };
 addEventListener('hashchange', route);
 

@@ -127,9 +127,11 @@ const meta = notes.map((n, i) => {
   const para = noFence.split('\n').map((l) => l.trim()).find((l) => l && !/^([#|>\-*+\d]|---|<)/.test(l));
   let snippet = strip(quote ? quote[1] : para || '');
   if (snippet.length > 200) snippet = snippet.slice(0, 197).replace(/\s+\S*$/, '') + '…';
-  const plain = strip(noFence);
-  const words = plain ? plain.split(' ').length : 0;
-  searchText.push(plain.toLowerCase().slice(0, 3000));
+  const plain = noFence
+    .replace(/^#{1,6}\s+(.+)$/gm, '$1 ·')
+    .split('\n').map(strip).filter(Boolean).join(' ');
+  const words = plain ? plain.split(/\s+/).length : 0;
+  searchText.push(plain.slice(0, 1500));
 
   const spaBody = outsideFences(body, (t) => t.replace(WIKI, (_, name, alias) => {
     const j = resolve(name); const label = (alias || name).trim();
