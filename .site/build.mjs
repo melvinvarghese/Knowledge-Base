@@ -8,7 +8,7 @@ import { marked } from 'marked';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(process.argv[2] || process.cwd());
 const out = path.resolve(process.argv[3] || path.join(root, '_site'));
-const rawSiteUrl = process.argv[4] || process.env.SITE_URL || 'https://melvinvarghese.github.io/Knowledge-Base';
+const rawSiteUrl = process.argv[4] || process.env.SITE_URL || 'https://kb.melvinvarghese.in';
 const siteUrl = rawSiteUrl.replace(/\/+$/, '') + '/';
 
 const SKIP_DIRS = new Set(['node_modules', '_site', 'assets']);
@@ -115,6 +115,20 @@ notes.forEach((n, i) => { for (const j of [...n.out, ...n.related]) notes[j].bac
 
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const escXml = (s) => String(s).replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&apos;', '"': '&quot;' }[c]));
+const slugSeg = (s) => s
+  .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '') || 'note';
+const usedSlugs = new Set();
+for (const n of notes) {
+  const base = n.id.split('/').map(slugSeg).join('/');
+  let slug = base;
+  let k = 2;
+  while (usedSlugs.has(slug)) slug = `${base}-${k++}`;
+  usedSlugs.add(slug);
+  n.slug = slug;
+}
 const indexTpl = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
 
 const searchText = [];
@@ -146,10 +160,10 @@ const meta = notes.map((n, i) => {
   const seoBody = outsideFences(body, (t) => t.replace(WIKI, (_, name, alias) => {
     const j = resolve(name); const label = (alias || name).trim();
     if (j == null && /^_?knowledge base index$/i.test(name.trim())) return `[${label}](index.html)`;
-    return j == null ? `<span class="wl-missing">${escHtml(label)}</span>` : `[${label}](n/${enc(notes[j].id)}.html)`;
+    return j == null ? `<span class="wl-missing">${escHtml(label)}</span>` : `[${label}](n/${notes[j].slug}.html)`;
   }));
-  const relRoot = '../'.repeat(n.id.split('/').length);
-  const noteRelUrl = 'n/' + enc(n.id) + '.html';
+  const relRoot = '../'.repeat(n.slug.split('/').length);
+  const noteRelUrl = 'n/' + n.slug + '.html';
   const canonicalUrl = siteUrl + noteRelUrl;
   const renderedHtml = marked.parse(seoBody.replace(/^\s+/, ''), { gfm: true });
   const desc = snippet || `${n.title} — Knowledge Base note.`;
@@ -162,7 +176,7 @@ const meta = notes.map((n, i) => {
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escHtml(desc)}">\n<meta property="og:type" content="article">\n<meta property="og:url" content="${escHtml(canonicalUrl)}">`)
     .replace('<div id="view"><p class="loading">Loading…</p></div>', `<div id="view"><article class="article"><header><h1>${escHtml(n.title)}</h1></header><div class="prose">${renderedHtml}</div></article></div><script>window.__KB_INITIAL_ROUTE__=${JSON.stringify('/n/' + n.id)};</script>`);
 
-  const htmlDest = path.join(out, 'n', n.id + '.html');
+  const htmlDest = path.join(out, 'n', n.slug + '.html');
   fs.mkdirSync(path.dirname(htmlDest), { recursive: true });
   fs.writeFileSync(htmlDest, pageHtml);
 

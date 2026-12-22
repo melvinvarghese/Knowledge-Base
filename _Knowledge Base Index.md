@@ -2,7 +2,7 @@
 
 > Complete catalog of notes organized by domain and topic.
 
-**Total Notes**: 3450
+**Total Notes**: 3460
 
 ## Art, Music & Architecture (150 notes)
 
@@ -310,6 +310,14 @@
 - [[Zettelkasten and Personal Knowledge Management]]
 - [[Zone of Proximal Development and Scaffolding - Lev Vygotsky]]
 
+## Design, Cinema & Media (5 notes)
+
+- [[Color Grading and Cinematography]]
+- [[Film Editing, Montage, and Continuity]]
+- [[History of Photography and Visual Journalism]]
+- [[Typography and Swiss Grid Systems]]
+- [[User Experience Design and Cognitive Ergonomics]]
+
 ## Ecology, Climate & Environmental Science (150 notes)
 
 - [[Acoustic Ecology, Bioacoustics, and Soundscape Conservation]]
@@ -615,6 +623,14 @@
 - [[Venture Capital and Private Equity - Leveraged Buyouts (LBOs), Carried Interest, and Growth Equity]]
 - [[Venture Debt and Mezzanine Financing - Hybrid Capital Structures]]
 - [[Yield Curve Control and Financial Repression]]
+
+## Food, Culinary Arts & Nutrition (5 notes)
+
+- [[Coffee, Tea, and Global Beverage Cultures]]
+- [[Fermentation Science and Microbial Gastronomy]]
+- [[History of the Spice Trade and Global Cuisine]]
+- [[Macronutrients, Metabolism, and Human Nutrition]]
+- [[The Maillard Reaction and Culinary Chemistry]]
 
 ## History & Civilizations (150 notes)
 
