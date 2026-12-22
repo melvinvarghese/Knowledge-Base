@@ -53,7 +53,7 @@ function parseFrontmatter(text) {
 }
 
 const norm = (s) =>
-  s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 const enc = (rel) =>
@@ -61,9 +61,9 @@ const enc = (rel) =>
 
 // apply fn to text outside fenced code blocks
 const outsideFences = (text, fn) =>
-  text.split(/(^\\`\\`\\`[\\s\\S]*?^\\`\\`\\`[^\\n]*$)/m).map((part, i) => (i % 2 ? part : fn(part))).join('');
+  text.split(/(^```[\s\S]*?^```[^\n]*$)/m).map((part, i) => (i % 2 ? part : fn(part))).join('');
 
-const WIKI = /\\[\\[([^\\]|#]+?)(?:#[^\\]|]*)?(?:\\|([^\\]]+))?\\]\\]/g;
+const WIKI = /\[\[([^\]|#]+?)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g;
 
 // ---------- load notes ----------
 const files = walk(root).sort((a, b) => a.localeCompare(b));
@@ -71,11 +71,11 @@ const notes = [];
 for (const file of files) {
   const rel = path.relative(root, file).split(path.sep).join('/');
   if (isSkippedFile(rel)) continue;
-  const raw = fs.readFileSync(file, 'utf8').replace(/^\\uFEFF/, '').replace(/\\r\\n?/g, '\n');
+  const raw = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
   const { fm, body } = parseFrontmatter(raw);
-  const id = rel.replace(/\\.md$/i, '');
+  const id = rel.replace(/\.md$/i, '');
   const stem = path.posix.basename(id);
-  const h1 = body.match(/^#\\s+(.+?)\\s*$/m);
+  const h1 = body.match(/^#\s+(.+?)\s*$/m);
   const title = (typeof fm.title === 'string' && fm.title) || (h1 && h1[1]) || stem;
   const tags = (Array.isArray(fm.tags) ? fm.tags : typeof fm.tags === 'string' ? fm.tags.split(',') : [])
     .map((t) => t.replace(/^#/, '').trim()).filter(Boolean);
@@ -95,11 +95,11 @@ const resolve = (name) => lookup.get(norm(name));
 
 // ---------- links, snippets, search text ----------
 const strip = (s) => s
-  .replace(/!?\\[\\[([^\\]|]+)(?:\\|([^\\]]+))?\\]\\]/g, (_, a, b) => b || a)
-  .replace(/!?\\[([^\\]]*)\\]\\([^)]*\\)/g, '$1')
+  .replace(/!?\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => b || a)
+  .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
   .replace(/<[^>]+>/g, '')
   .replace(/[*_`~>#|]/g, '')
-  .replace(/\\s+/g, ' ').trim();
+  .replace(/\s+/g, ' ').trim();
 
 for (const n of notes) {
   n.out = new Set(); n.back = new Set(); n.related = [];
@@ -107,7 +107,7 @@ for (const n of notes) {
 notes.forEach((n, i) => {
   outsideFences(n.body, (t) => { t.replace(WIKI, (_, name) => { const j = resolve(name); if (j != null && j !== i) n.out.add(j); return ''; }); return t; });
   for (const r of Array.isArray(n.fm.related) ? n.fm.related : []) {
-    const m = r.match(/\\[\\[([^\\]|#]+)/); const j = resolve(m ? m[1] : r);
+    const m = r.match(/\[\[([^\]|#]+)/); const j = resolve(m ? m[1] : r);
     if (j != null && j !== i && !n.related.includes(j)) n.related.push(j);
   }
 });
@@ -118,29 +118,15 @@ const escXml = (s) => String(s).replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<':
 const indexTpl = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
 
 const searchText = [];
-const sitemapEntries = [`  <url>\\n    <loc>${escXml(siteUrl)}</loc>\\n  </url>`];
-
-// One responsive AdSense unit is included on the home page and every generated note page.
-const responsiveAd = `
-    <div class="ad-slot" style="max-width:740px;margin:40px auto 0;">
-      <ins class="adsbygoogle"
-           style="display:block"
-           data-ad-client="ca-pub-9405350258891799"
-           data-ad-slot="1423339757"
-           data-ad-format="auto"
-           data-full-width-responsive="true"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>`;
+const sitemapEntries = [`  <url>\n    <loc>${escXml(siteUrl)}</loc>\n  </url>`];
 
 const meta = notes.map((n, i) => {
-  let body = n.body.replace(/^\\s*#\\s+.+\\n/, '');           // title is shown separately
-  const noFence = body.replace(/^\\`\\`\\`[\\s\\S]*?^\\`\\`\\`[^\\n]*$/gm, ' ');
-  const quote = noFence.match(/^>\\s*(.+)$/m);
-  const para = noFence.split('\n').map((l) => l.trim()).find((l) => l && !/^([#|>\\-*+\\d]|---|<)/.test(l));
+  let body = n.body.replace(/^\s*#\s+.+\n/, '');           // title is shown separately
+  const noFence = body.replace(/^```[\s\S]*?^```[^\n]*$/gm, ' ');
+  const quote = noFence.match(/^>\s*(.+)$/m);
+  const para = noFence.split('\n').map((l) => l.trim()).find((l) => l && !/^([#|>\-*+\d]|---|<)/.test(l));
   let snippet = strip(quote ? quote[1] : para || '');
-  if (snippet.length > 200) snippet = snippet.slice(0, 197).replace(/\\s+\\S*$/, '') + '…';
+  if (snippet.length > 200) snippet = snippet.slice(0, 197).replace(/\s+\S*$/, '') + '…';
   const plain = strip(noFence);
   const words = plain ? plain.split(' ').length : 0;
   searchText.push(plain.toLowerCase().slice(0, 3000));
@@ -152,7 +138,7 @@ const meta = notes.map((n, i) => {
   }));
   const dest = path.join(out, 'notes', n.id + '.md');
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, spaBody.replace(/^\\s+/, ''));
+  fs.writeFileSync(dest, spaBody.replace(/^\s+/, ''));
 
   // Pre-rendered crawlable HTML page for search engines & direct links
   const seoBody = outsideFences(body, (t) => t.replace(WIKI, (_, name, alias) => {
@@ -163,28 +149,28 @@ const meta = notes.map((n, i) => {
   const relRoot = '../'.repeat(n.id.split('/').length);
   const noteRelUrl = 'n/' + enc(n.id) + '.html';
   const canonicalUrl = siteUrl + noteRelUrl;
-  const renderedHtml = marked.parse(seoBody.replace(/^\\s+/, ''), { gfm: true });
+  const renderedHtml = marked.parse(seoBody.replace(/^\s+/, ''), { gfm: true });
   const desc = snippet || `${n.title} — Knowledge Base note.`;
 
   let pageHtml = indexTpl
-    .replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">\\n<base href="${relRoot}">\\n<link rel="canonical" href="${escHtml(canonicalUrl)}">`)
+    .replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">\n<base href="${relRoot}">\n<link rel="canonical" href="${escHtml(canonicalUrl)}">`)
     .replace('<title>Knowledge Base</title>', `<title>${escHtml(n.title)} · Knowledge Base</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escHtml(desc)}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escHtml(n.title)} · Knowledge Base">`)
-    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escHtml(desc)}">\\n<meta property="og:type" content="article">\\n<meta property="og:url" content="${escHtml(canonicalUrl)}">`)
-    .replace('<div id="view"><p class="loading">Loading…</p></div>', `<div id="view"><article class="article"><header><h1>${escHtml(n.title)}</h1></header><div class="prose">${renderedHtml}</div></article></div>${responsiveAd}<script>window.__KB_INITIAL_ROUTE__=${JSON.stringify('/n/' + n.id)};</script>`);
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escHtml(desc)}">\n<meta property="og:type" content="article">\n<meta property="og:url" content="${escHtml(canonicalUrl)}">`)
+    .replace('<div id="view"><p class="loading">Loading…</p></div>', `<div id="view"><article class="article"><header><h1>${escHtml(n.title)}</h1></header><div class="prose">${renderedHtml}</div></article></div><script>window.__KB_INITIAL_ROUTE__=${JSON.stringify('/n/' + n.id)};</script>`);
 
   const htmlDest = path.join(out, 'n', n.id + '.html');
   fs.mkdirSync(path.dirname(htmlDest), { recursive: true });
   fs.writeFileSync(htmlDest, pageHtml);
 
-  const lastmod = (typeof n.fm.updated === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(n.fm.updated))
+  const lastmod = (typeof n.fm.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(n.fm.updated))
     ? n.fm.updated
-    : (/^\\d{4}-\\d{2}-\\d{2}$/.test(n.created) ? n.created : '');
+    : (/^\d{4}-\d{2}-\d{2}$/.test(n.created) ? n.created : '');
   sitemapEntries.push(
     lastmod
-      ? `  <url>\\n    <loc>${escXml(canonicalUrl)}</loc>\\n    <lastmod>${lastmod}</lastmod>\\n  </url>`
-      : `  <url>\\n    <loc>${escXml(canonicalUrl)}</loc>\\n  </url>`
+      ? `  <url>\n    <loc>${escXml(canonicalUrl)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
+      : `  <url>\n    <loc>${escXml(canonicalUrl)}</loc>\n  </url>`
   );
 
   return {
@@ -199,22 +185,20 @@ fs.writeFileSync(path.join(out, 'data', 'notes.json'), JSON.stringify(meta));
 fs.writeFileSync(path.join(out, 'data', 'search.json'), JSON.stringify(searchText));
 fs.writeFileSync(
   path.join(out, 'index.html'),
-  indexTpl
-    .replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">\\n<link rel="canonical" href="${escHtml(siteUrl)}">`)
-    .replace('<div id="view"><p class="loading">Loading…</p></div>', `<div id="view"><p class="loading">Loading…</p></div>${responsiveAd}`)
+  indexTpl.replace('<meta name="viewport" content="width=device-width,initial-scale=1">', `<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="canonical" href="${escHtml(siteUrl)}">`)
 );
 for (const f of ['app.css', 'app.js']) fs.copyFileSync(path.join(here, f), path.join(out, f));
 fs.writeFileSync(
   path.join(out, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${sitemapEntries.join('\n')}\\n</urlset>\\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`
 );
 fs.writeFileSync(
   path.join(out, 'robots.txt'),
-  `User-agent: *\\nAllow: /\\n\\nSitemap: ${siteUrl}sitemap.xml\\n`
+  `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`
 );
 fs.writeFileSync(
   path.join(out, 'ads.txt'),
-  'google.com, pub-9405350258891799, DIRECT, f08c47fec0942fa0\\n'
+  'google.com, pub-9405350258891799, DIRECT, f08c47fec0942fa0\n'
 );
 const nm = path.join(here, 'node_modules');
 const vend = path.join(out, 'vendor');
