@@ -14,7 +14,7 @@ const ICONS = [[/art|music|architect/, '🎨'], [/book|learn/, '📚'], [/econom
   [/law|govern|politic/, '⚖️'], [/lingu|language/, '🗣️'], [/philos|mind/, '🧠'], [/psych|cogni/, '🧩'], [/relig|spirit/, '🕉️'],
   [/scien|tech/, '🔬'], [/sociol|anthrop/, '👥'], [/literat|mytholog/, '📖'], [/math|logic/, '∑'], [/physic/, '⚛️'], [/chem/, '🧪'],
   [/space|astro/, '🪐'], [/earth|geolog/, '🌋'], [/anatom|physiol|medic|disease/, '🫀'], [/plant|ecolog/, '🌿'], [/animal|zoolog/, '🦉'],
-  [/invent|comput/, '⚙️'], [/prehist|dinosaur/, '🦕'], [/design|cinema|media/, '🎬'], [/food|culinar|nutrit/, '🍽️']];
+  [/invent|comput/, '⚙️'], [/prehist|dinosaur/, '🦕'], [/cinema|media|film/, '🎬'], [/design|visual/, '📐'], [/food|culinar|nutrit/, '🍽️']];
 const HUES = ['#b4491f', '#2f6f8f', '#7a5a9e', '#3f7d4f', '#b0801a', '#a1415d', '#2f7d7a', '#6b6f2a', '#8a5a3c', '#3f5fa8', '#9b4d2d', '#4d7a5a'];
 const iconFor = (name) => { const n = name.toLowerCase(); for (const [re, e] of ICONS) if (re.test(n)) return e; return '📁'; };
 

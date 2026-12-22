@@ -2,7 +2,7 @@
 
 > Complete catalog of notes organized by domain and topic.
 
-**Total Notes**: 3480
+**Total Notes**: 3485
 
 ## Art, Music & Architecture (150 notes)
 
@@ -310,21 +310,29 @@
 - [[Zettelkasten and Personal Knowledge Management]]
 - [[Zone of Proximal Development and Scaffolding - Lev Vygotsky]]
 
-## Design, Cinema & Media (15 notes)
+## Cinema & Media (10 notes)
 
 - [[3D Computer Graphics, Shaders, and Ray Tracing]]
-- [[Animation Principles and Motion Graphics]]
 - [[Aspect Ratios, Framing, and Visual Composition]]
-- [[Bauhaus Design Movement and Functionalism]]
-- [[Branding, Visual Identity, and Semiotics]]
 - [[Color Grading and Cinematography]]
 - [[Documentary Filmmaking and Cinéma Vérité]]
 - [[Film Editing, Montage, and Continuity]]
 - [[History of Photography and Visual Journalism]]
-- [[Interactive Storytelling and Video Game Design]]
 - [[Investigative Journalism and Editorial Standards]]
-- [[Printmaking, Editorial Layout, and Book Design]]
+- [[Screenwriting, Three-Act Structure, and Subtext]]
 - [[Sound Design, Mixing, and Spatial Audio]]
+- [[Visual Effects, Compositing, and Motion Capture]]
+
+## Design & Visual Communication (10 notes)
+
+- [[Animation Principles and Motion Graphics]]
+- [[Bauhaus Design Movement and Functionalism]]
+- [[Branding, Visual Identity, and Semiotics]]
+- [[Data Visualization, Information Design, and Tufte]]
+- [[Design Systems, Tokens, and Component Architecture]]
+- [[Industrial Design, Ergonomics, and Dieter Rams]]
+- [[Interactive Storytelling and Video Game Design]]
+- [[Printmaking, Editorial Layout, and Book Design]]
 - [[Typography and Swiss Grid Systems]]
 - [[User Experience Design and Cognitive Ergonomics]]
 
