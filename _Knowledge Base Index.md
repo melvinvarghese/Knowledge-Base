@@ -2,7 +2,7 @@
 
 > Complete catalog of notes organized by domain and topic.
 
-**Total Notes**: 3460
+**Total Notes**: 3480
 
 ## Art, Music & Architecture (150 notes)
 
@@ -310,11 +310,21 @@
 - [[Zettelkasten and Personal Knowledge Management]]
 - [[Zone of Proximal Development and Scaffolding - Lev Vygotsky]]
 
-## Design, Cinema & Media (5 notes)
+## Design, Cinema & Media (15 notes)
 
+- [[3D Computer Graphics, Shaders, and Ray Tracing]]
+- [[Animation Principles and Motion Graphics]]
+- [[Aspect Ratios, Framing, and Visual Composition]]
+- [[Bauhaus Design Movement and Functionalism]]
+- [[Branding, Visual Identity, and Semiotics]]
 - [[Color Grading and Cinematography]]
+- [[Documentary Filmmaking and Cinéma Vérité]]
 - [[Film Editing, Montage, and Continuity]]
 - [[History of Photography and Visual Journalism]]
+- [[Interactive Storytelling and Video Game Design]]
+- [[Investigative Journalism and Editorial Standards]]
+- [[Printmaking, Editorial Layout, and Book Design]]
+- [[Sound Design, Mixing, and Spatial Audio]]
 - [[Typography and Swiss Grid Systems]]
 - [[User Experience Design and Cognitive Ergonomics]]
 
@@ -624,13 +634,23 @@
 - [[Venture Debt and Mezzanine Financing - Hybrid Capital Structures]]
 - [[Yield Curve Control and Financial Repression]]
 
-## Food, Culinary Arts & Nutrition (5 notes)
+## Food, Culinary Arts & Nutrition (15 notes)
 
+- [[Cheese Making, Curdling, and Affineur Aging]]
+- [[Chocolate, Cacao Fermentation, and Tempering]]
 - [[Coffee, Tea, and Global Beverage Cultures]]
+- [[Emulsions, Foams, and Colloids in Cooking]]
 - [[Fermentation Science and Microbial Gastronomy]]
+- [[Food Preservation - Canning, Curing, and Freeze-Drying]]
+- [[Gut Microbiome, Prebiotics, and Dietary Fiber]]
 - [[History of the Spice Trade and Global Cuisine]]
 - [[Macronutrients, Metabolism, and Human Nutrition]]
+- [[Sourdough Breadmaking and Wild Yeast Ecology]]
+- [[Sous Vide Precision Cooking and Thermal Pasteurization]]
+- [[Sustainable Agriculture, Soil Health, and Crop Diversity]]
 - [[The Maillard Reaction and Culinary Chemistry]]
+- [[Umami Chemistry, Glutamates, and Flavor Pairing]]
+- [[Vitamins, Minerals, and Micronutrient Deficiencies]]
 
 ## History & Civilizations (150 notes)
 
